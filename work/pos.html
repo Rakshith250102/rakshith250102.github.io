@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>White-label POS — Case study · Venkatarakshith</title>
+  <meta name="description" content="How I designed a white-label point-of-sale system for retail and restaurants at OneHubPOS, cutting checkout time by 30% in usability tests.">
+  <meta property="og:image" content="../assets/img/pos-1.jpg">
+  <meta name="theme-color" content="#fffcf0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav__bar">
+      <a class="logo" href="../" aria-label="Venkatarakshith, home"><span class="logo__mark">R</span><span>Rakshith</span></a>
+      <ul class="nav__links" id="menu">
+        <li><a href="../#work" aria-current="page">Work</a></li>
+        <li><a href="../#process">Process</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--lilac nav__cta" href="../#contact">Let's talk <span class="arrow">→</span></a>
+      <button class="nav__toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="../#work">← All work</a>
+        <span class="eyebrow reveal">Case study 01 · OneHubPOS</span>
+        <h1 class="reveal">A white-label POS that makes checkout <em>30% faster</em></h1>
+        <p class="lead reveal">Designing one point-of-sale system that works for a busy café and a retail store, and can wear any brand without breaking.</p>
+        <dl class="cs-facts reveal">
+          <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+          <div><dt>Timeline</dt><dd>Aug 2024 – Jan 2025</dd></div>
+          <div><dt>Platform</dt><dd>Android POS terminals</dd></div>
+          <div><dt>Industry</dt><dd>Retail &amp; restaurants</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap"><figure class="cs-cover reveal" style="--tone:#cfdccf"><img src="../assets/img/pos-1.jpg" alt="POS terminal displaying the redesigned checkout with product grid, keypad and order summary"></figure></div>
+
+    <div class="wrap cs-layout">
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#persona">Who it's for</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#outcome">Outcome</a></li>
+          <li><a href="#learnings">Learnings</a></li>
+        </ol>
+        <div class="toc__bar"><i></i></div>
+      </nav>
+
+      <article>
+        <section class="cs-section reveal" id="overview">
+          <span class="eyebrow">Overview</span>
+          <h2>One system, <em>many</em> businesses</h2>
+          <p>OneHubPOS sells point-of-sale systems to both retailers and restaurants, and many partners resell it under their own brand. The old interface slowed staff down at the counter, made inventory hard to keep current and was painful to re-brand.</p>
+          <p>My goal: design a modular POS that speeds up transactions, keeps stock in sync in real time and lets any partner apply their branding without design work for each one.</p>
+          <blockquote class="pull">“If a new cashier can't ring up an order in their first hour, the design has failed.”</blockquote>
+        </section>
+
+        <section class="cs-section reveal" id="persona">
+          <span class="eyebrow">Who it's for</span>
+          <h2>Designing for the <em>lunch rush</em></h2>
+          <div class="persona">
+            <div class="persona__av" aria-hidden="true">MC</div>
+            <div>
+              <h3>Michael Carter</h3>
+              <div class="persona__role">Owner of a retail store and a restaurant · 38 · Austin, Texas</div>
+              <p style="margin:0">Runs two very different businesses on one system. He needs speed at the counter, live stock numbers and a POS that looks like <em>his</em> brand.</p>
+              <div class="persona__cols">
+                <div><h4>Goals</h4><ul><li>Cut checkout time and queues</li><li>Update inventory and menus across locations</li><li>Match the POS to his brand</li></ul></div>
+                <div><h4>Frustrations</h4><ul><li>Slow, tap-heavy checkout</li><li>Stock and orders out of sync</li><li>A clunky experience on mobile devices</li></ul></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cs-section reveal" id="process">
+          <span class="eyebrow">Process</span>
+          <h2>From the counter to the <em>canvas</em></h2>
+          <div class="steps">
+            <div class="step"><div><h3>Research</h3><ul><li>Interviewed retail owners, restaurant managers and cashiers about their daily routines.</li><li>Watched real POS use to find the slow spots in checkout, inventory and order handling.</li><li>Surveyed businesses to rank the most-requested features.</li></ul></div></div>
+            <div class="step"><div><h3>Insights</h3><ul><li>Checkout speed is everything: every extra tap shows up as a longer queue.</li><li>Inventory has to update in real time and automatically, or stock-outs follow.</li><li>White-label isn't a nice-to-have. Partners won't sell a POS that doesn't carry their brand.</li></ul></div></div>
+            <div class="step"><div><h3>Design</h3><ul><li>Built a modular component system that adapts to both retail and restaurant modes.</li><li>Category-based navigation, quick actions and multi-payment support on a single screen.</li><li>Real-time inventory, role-based access and CRM and loyalty integrations.</li><li>Themeable tokens so each partner's brand applies automatically.</li></ul></div></div>
+            <div class="step"><div><h3>Test &amp; iterate</h3><ul><li>Ran usability tests with retail and restaurant staff on real devices.</li><li>Tuned button placement, hit areas and system feedback based on what slowed people down.</li><li>Refined accessibility and third-party integration flows.</li></ul></div></div>
+          </div>
+        </section>
+
+        <section class="cs-section reveal" id="outcome">
+          <span class="eyebrow">Outcome</span>
+          <h2>What <em>changed</em></h2>
+          <div class="outcomes">
+            <div class="outcome"><b>30%</b><span>faster checkout times in usability testing</span></div>
+            <div class="outcome"><b>Any brand</b><span>white-label theming without one-off design work</span></div>
+            <div class="outcome"><b>Less training</b><span>staff picked up the new UI faster thanks to consistent patterns</span></div>
+          </div>
+        </section>
+
+        <section class="cs-section reveal" id="learnings">
+          <span class="eyebrow">Learnings</span>
+          <h2>What I'd tell <em>past me</em></h2>
+          <div class="learn">
+            <div><h3>Hierarchy is speed</h3><p>A clear hierarchy and quick-access actions did more for speed than any single feature.</p></div>
+            <div><h3>Flexible, not floppy</h3><p>White-label works best when brands can change the skin, not the structure.</p></div>
+            <div><h3>Consistency = adoption</h3><p>Uniform patterns cut training time and made staff more confident.</p></div>
+          </div>
+        </section>
+      </article>
+    </div>
+
+    <div class="wrap">
+      <a class="next" href="granicus.html" style="--tone:var(--lilac)" data-cursor="Next case study →">
+        <span class="eyebrow">Next case study</span>
+        <strong>Government websites people can <em>actually</em> use →</strong>
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><div class="footer__in"><span>© <span data-year></span> Venkatarakshith Premanand</span><a href="mailto:pvenkat25012002@gmail.com">pvenkat25012002@gmail.com</a></div></div></footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
