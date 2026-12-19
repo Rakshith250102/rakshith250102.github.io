@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel Bay City Council (concept prototype)</title>
+  <meta name="description" content="Concept prototype by Venkatarakshith: an accessibility-first council website for a fictional city.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <div class="concept"><div class="wrap">Concept prototype: Kestrel Bay is a fictional city. Designed by <a href="../civic.html" target="_top">Venkatarakshith</a>.</div></div>
+
+  <header class="header">
+    <div class="wrap header__in">
+      <a class="brand" href="#/" aria-label="Kestrel Bay City Council, home">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#ffd23f"/><path d="M8 28c6-2 10-8 14-14 2 5 6 9 14 10-5 2-9 3-13 8-4-3-9-4-15-4z" fill="#0b3d6b"/><path d="M6 34h32" stroke="#0b3d6b" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>Kestrel Bay<small>City Council</small></span>
+      </a>
+      <div class="tools">
+        <div class="tools__group"><span id="ts-label">Text size</span>
+          <div class="seg" role="group" aria-labelledby="ts-label">
+            <button type="button" data-text="normal" aria-pressed="true" aria-label="Standard text size">A</button>
+            <button type="button" data-text="large" aria-pressed="false" aria-label="Large text size" style="font-size:1.15em">A</button>
+            <button type="button" data-text="xlarge" aria-pressed="false" aria-label="Extra large text size" style="font-size:1.3em">A</button>
+          </div>
+        </div>
+        <button type="button" class="toggle" id="contrast-btn" aria-pressed="false"><span aria-hidden="true">◐</span> High contrast</button>
+        <label class="visually-hidden" for="lang">Language</label>
+        <select id="lang">
+          <option value="en">English</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="ar">العربية (Arabic)</option>
+          <option value="zh">中文 (Chinese)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <div class="alert" role="region" aria-label="Service alert">
+    <div class="wrap"><p><strong>Holiday collections:</strong> bins due 25 Dec – 1 Jan will be collected one day later. <a href="#/bin-day">Check your bin day</a></p></div>
+  </div>
+
+  <main id="main" class="wrap" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <ul>
+        <li><a href="#/na/accessibility">Accessibility statement</a></li>
+        <li><a href="#/na/contact">Contact us</a></li>
+        <li><a href="#/na/privacy">Privacy</a></li>
+        <li><a href="#/na/languages">Help in your language</a></li>
+      </ul>
+      <p>Kestrel Bay City Council is fictional. This prototype was designed and built by Venkatarakshith to explore accessible public-service design (WCAG 2.2 AA).</p>
+    </div>
+  </footer>
+
+  <div class="visually-hidden" aria-live="polite" id="live"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
