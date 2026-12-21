@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Copilot — Case study · Venkatarakshith</title>
+  <meta name="description" content="Clinic Copilot: a self-initiated AI and conversational UX concept for small GP practices, with a rule-based red-flag layer, confidence-based handoffs and a reception console.">
+  <meta property="og:image" content="../assets/img/clinic/01-cover.jpg">
+  <meta name="theme-color" content="#fffcf0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=4">
+  <script>try{var s=JSON.parse(localStorage.getItem("rk-a11y")||"{}");var d=document.documentElement;if(s.motion===false)d.dataset.motion="off";if(s.text)d.dataset.text=s.text;if(s.contrast)d.dataset.contrast="high";}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav__bar">
+      <a class="logo" href="../" aria-label="Venkatarakshith, home"><span class="logo__mark">R</span><span>Rakshith</span></a>
+      <ul class="nav__links" id="menu">
+        <li><a href="../#work" aria-current="page">Work</a></li>
+        <li><a href="../#process">Process</a></li>
+        <li><a href="../#path">Path</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--lilac nav__cta" href="../#contact">Let's talk <span class="arrow">→</span></a>
+      <button class="nav__toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+  <section class="cs-hero">
+    <div class="wrap">
+      <a class="back" href="../#work">← All work</a>
+      <span class="eyebrow reveal">Case study 07 · Clinic Copilot · Self-initiated</span>
+      <h1 class="reveal">An AI front desk that knows when to <em>step aside</em></h1>
+      <p class="lead reveal">A concept for an AI assistant that books, moves and routes patients for a small clinic, by chat and by phone, and hands over to a human the moment it should.</p>
+      <dl class="cs-facts reveal">
+        <div><dt>Role</dt><dd>Solo product designer</dd></div>
+        <div><dt>Type</dt><dd>AI · chat, voice, console</dd></div>
+        <div><dt>Timeline</dt><dd>4 weeks</dd></div>
+        <div><dt>Method</dt><dd>Desk research, risk review</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap"><figure class="cs-cover reveal"><img src="../assets/img/clinic/01-cover.jpg" alt="Clinic Copilot cover board"></figure></div>
+
+  <div class="wrap cs-layout">
+    <nav class="toc" aria-label="On this page">
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#outcome">Outcome</a></li>
+        <li><a href="#learnings">Learnings</a></li>
+      </ol>
+      <div class="toc__bar"><i></i></div>
+    </nav>
+
+    <article>
+      <section class="cs-section reveal" id="overview">
+        <span class="eyebrow">Overview</span>
+        <h2>Automate the routine. <em>Never</em> the risky.</h2>
+        <p>At 8am, patients queue on the phone to book. Receptionists, who aren’t clinically trained, end up judging urgency under pressure, and take the blame when it goes wrong.</p>
+        <p>AI could take the routine load off, but chatbots can sound confident and still be wrong, and many older patients refuse online-only access. The challenge: automate the routine safely, and make handing over to a human a strength, not a failure.</p>
+        <blockquote class="pull">The best &quot;AI feature&quot; was a rule.</blockquote>
+      </section>
+
+      <section class="cs-section reveal" id="research">
+        <span class="eyebrow">Research</span>
+        <h2>What the <em>evidence</em> said</h2>
+        <p class="note">Desk research only: published surveys, studies and public reviews. No interviews yet, so every persona here is an assumption-based proto-persona.</p>
+        <div class="outcomes">
+          <div class="outcome"><b>49.7%</b><span>found it easy to reach their GP practice by phone (GP Patient Survey 2024)</span></div>
+          <div class="outcome"><b>77%</b><span>of over-75s don’t want online-only booking to grow (Re-engage 2026)</span></div>
+          <div class="outcome"><b>52%</b><span>of emergencies under-triaged by a consumer AI health tool (Nature Medicine 2026)</span></div>
+        </div>
+        <div class="learn" style="margin-top:1rem">
+          <div><h3>Two users, one conversation</h3><p>Patient anger lands on staff, so designing for the receptionist is part of designing for the patient.</p></div>
+          <div><h3>Safety can’t be probabilistic</h3><p>Red-flag detection is a fixed rule that sits above the AI.</p></div>
+          <div><h3>Handoff is the product</h3><p>What matters is what the human sees when the AI stops.</p></div>
+        </div>
+      </section>
+
+      <section class="cs-section reveal" id="solution">
+        <span class="eyebrow">Solution</span>
+        <h2>The key <em>decisions</em></h2>
+        <div class="steps">
+          <div class="step"><div><h3>Red-flag layer</h3><p>Symptoms like chest pain trigger a full-screen &quot;Call 999&quot; with no booking path, and staff are alerted.</p></div></div>
+          <div class="step"><div><h3>Confidence tiers</h3><p>High: act after confirming. Medium: ask one question. Low: warm handoff with the transcript and reason.</p></div></div>
+          <div class="step"><div><h3>Reception console</h3><p>A queue sorted by urgency, an AI summary marked &quot;check before acting&quot;, and slots held until a human confirms.</p></div></div>
+          <div class="step"><div><h3>Voice parity</h3><p>The same rules on a landline, two options at most, and zero always reaches a person.</p></div></div>
+        </div>
+      </section>
+
+      <section class="cs-section reveal" id="process">
+        <span class="eyebrow">Process</span>
+        <h2>Board by <em>board</em></h2>
+        <div class="boards">
+          <figure class="cboard"><a href="../assets/img/clinic/02-problem.jpg" target="_blank" rel="noopener"><img src="../assets/img/clinic/02-problem.jpg" alt="Problem statement" loading="lazy"></a><figcaption><b>02</b> Problem statement</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/clinic/03-two-sides-of-the-desk.jpg" target="_blank" rel="noopener"><img src="../assets/img/clinic/03-two-sides-of-the-desk.jpg" alt="Two sides of the desk: patient and receptionist pain points" loading="lazy"></a><figcaption><b>03</b> Two sides of the desk: patient and receptionist pain points</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/clinic/04-landscape-and-risks.jpg" target="_blank" rel="noopener"><img src="../assets/img/clinic/04-landscape-and-risks.jpg" alt="AI landscape and risks" loading="lazy"></a><figcaption><b>04</b> AI landscape and risks</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/clinic/05-personas.jpg" target="_blank" rel="noopener"><img src="../assets/img/clinic/05-personas.jpg" alt="Proto-personas: Margaret and Fatima" loading="lazy"></a><figcaption><b>05</b> Proto-personas: Margaret and Fatima</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/clinic/06-conversation-rules.jpg" target="_blank" rel="noopener"><img src="../assets/img/clinic/06-conversation-rules.jpg" alt="Red-flag layer, confidence tiers and writing rules" loading="lazy"></a><figcaption><b>06</b> Red-flag layer, confidence tiers and writing rules</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/clinic/07-conversation-flows.jpg" target="_blank" rel="noopener"><img src="../assets/img/clinic/07-conversation-flows.jpg" alt="Conversation flows: red flag, happy path, handoff" loading="lazy"></a><figcaption><b>07</b> Conversation flows: red flag, happy path, handoff</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/clinic/08-hifi-patient.jpg" target="_blank" rel="noopener"><img src="../assets/img/clinic/08-hifi-patient.jpg" alt="Patient screens: book, confirm, red flag" loading="lazy"></a><figcaption><b>08</b> Patient screens: book, confirm, red flag</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/clinic/09-hifi-reception-console.jpg" target="_blank" rel="noopener"><img src="../assets/img/clinic/09-hifi-reception-console.jpg" alt="Reception console, annotated" loading="lazy"></a><figcaption><b>09</b> Reception console, annotated</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/clinic/10-voice-and-accessibility.jpg" target="_blank" rel="noopener"><img src="../assets/img/clinic/10-voice-and-accessibility.jpg" alt="Voice script and accessibility" loading="lazy"></a><figcaption><b>10</b> Voice script and accessibility</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/clinic/11-safety-and-next-steps.jpg" target="_blank" rel="noopener"><img src="../assets/img/clinic/11-safety-and-next-steps.jpg" alt="Safety, validation plan and learnings" loading="lazy"></a><figcaption><b>11</b> Safety, validation plan and learnings</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="cs-section reveal" id="outcome">
+        <span class="eyebrow">Outcome</span>
+        <h2>Where it <em>stands</em></h2>
+        <div class="outcomes">
+          <div class="outcome"><b>1 step</b><span>to reach a person, from any screen</span></div>
+          <div class="outcome"><b>0</b><span>booking paths on the red-flag screen, on purpose</span></div>
+          <div class="outcome"><b>3</b><span>channels with the same rules: chat, voice, console</span></div>
+        </div>
+        <p style="margin-top:1.4rem">This is a concept, not tested with users or clinicians. Before anyone real uses it: red-flag rules signed off by a clinician and tested against a scenario bank, clinical risk management, and usability tests with older adults on the phone line, patients on chat and receptionists on the console.</p>
+      </section>
+
+      <section class="cs-section reveal" id="learnings">
+        <span class="eyebrow">Learnings</span>
+        <h2>What I'd tell <em>past me</em></h2>
+        <div class="learn">
+          <div><h3>Decide where AI must not decide</h3><p>That was the core design work.</p></div>
+          <div><h3>Handoff isn’t an error state</h3><p>It’s a product with its own users and its own screen.</p></div>
+          <div><h3>Staff wellbeing is a UX goal</h3><p>A calmer receptionist means a better patient experience.</p></div>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <div class="wrap">
+    <a class="next" href="civic.html" data-cursor="Next case study →">
+      <span class="eyebrow">Next case study</span>
+      <strong>Paying a parking ticket, minus the <em>obstacle course</em> →</strong>
+    </a>
+  </div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><div class="footer__in"><span>© <span data-year></span> Venkatarakshith Premanand</span><a href="mailto:pvenkat25012002@gmail.com">pvenkat25012002@gmail.com</a></div></div></footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

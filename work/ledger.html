@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledger — Case study · Venkatarakshith</title>
+  <meta name="description" content="Ledger: a self-initiated web app concept that makes shared expenses fair for flatmates and couples, with every balance explained and IOUs settled in the fewest payments.">
+  <meta property="og:image" content="../assets/img/ledger/01-cover.jpg">
+  <meta name="theme-color" content="#fffcf0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=4">
+  <script>try{var s=JSON.parse(localStorage.getItem("rk-a11y")||"{}");var d=document.documentElement;if(s.motion===false)d.dataset.motion="off";if(s.text)d.dataset.text=s.text;if(s.contrast)d.dataset.contrast="high";}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav__bar">
+      <a class="logo" href="../" aria-label="Venkatarakshith, home"><span class="logo__mark">R</span><span>Rakshith</span></a>
+      <ul class="nav__links" id="menu">
+        <li><a href="../#work" aria-current="page">Work</a></li>
+        <li><a href="../#process">Process</a></li>
+        <li><a href="../#path">Path</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--lilac nav__cta" href="../#contact">Let's talk <span class="arrow">→</span></a>
+      <button class="nav__toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+  <section class="cs-hero">
+    <div class="wrap">
+      <a class="back" href="../#work">← All work</a>
+      <span class="eyebrow reveal">Case study 05 · Ledger · Self-initiated</span>
+      <h1 class="reveal">Shared money that feels <em>fair</em>, not awkward</h1>
+      <p class="lead reveal">A web app for flatmates and couples to log, split and settle household costs. It shows the maths behind every balance, so nobody has to take one on trust.</p>
+      <dl class="cs-facts reveal">
+        <div><dt>Role</dt><dd>Solo UX/UI designer</dd></div>
+        <div><dt>Type</dt><dd>Web app · end to end</dd></div>
+        <div><dt>Timeline</dt><dd>4 weeks</dd></div>
+        <div><dt>Method</dt><dd>Desk research, audit, hi-fi</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap"><figure class="cs-cover reveal"><img src="../assets/img/ledger/01-cover.jpg" alt="Ledger cover board"></figure></div>
+
+  <div class="wrap cs-layout">
+    <nav class="toc" aria-label="On this page">
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#outcome">Outcome</a></li>
+        <li><a href="#learnings">Learnings</a></li>
+      </ol>
+      <div class="toc__bar"><i></i></div>
+    </nav>
+
+    <article>
+      <section class="cs-section reveal" id="overview">
+        <span class="eyebrow">Overview</span>
+        <h2>Bills are easy. <em>Trust</em> is hard.</h2>
+        <p>People who share a home split rent, groceries and bills all the time. The tools they use sit behind paywalls and daily limits, ask every member to sign up, or show balances nobody trusts. So money talk turns into resentment, and most groups fall back on a spreadsheet, until someone asks, &quot;wait, how did you get that number?&quot;</p>
+        <p>The goal: make it effortless to record a shared expense, make every balance explainable at a glance, and turn many small IOUs into the fewest possible payments.</p>
+        <blockquote class="pull">“I don’t believe the reconciliations.” (Trustpilot review, 2025)</blockquote>
+      </section>
+
+      <section class="cs-section reveal" id="research">
+        <span class="eyebrow">Research</span>
+        <h2>What the <em>evidence</em> said</h2>
+        <p class="note">Desk research only: published surveys, studies and public reviews. No interviews yet, so every persona here is an assumption-based proto-persona.</p>
+        <div class="outcomes">
+          <div class="outcome"><b>83%</b><span>of UK house-sharers have disagreed with housemates (Nationwide, n=2,001)</span></div>
+          <div class="outcome"><b>43%</b><span>of UK flatsharers say the pay gap between flatmates has caused rows (SpareRoom 2026)</span></div>
+          <div class="outcome"><b>47%</b><span>of partnered 18–24s in the US say money causes conflict (Ipsos/BMO 2024)</span></div>
+        </div>
+        <div class="learn" style="margin-top:1rem">
+          <div><h3>Show the maths</h3><p>People don’t dispute amounts. They dispute balances they can’t trace.</p></div>
+          <div><h3>Friction sends people back</h3><p>Daily limits, countdowns and upsell walls push people to spreadsheets.</p></div>
+          <div><h3>Fair isn’t always 50/50</h3><p>Couples and flatmates on different incomes want splits by share or percentage.</p></div>
+        </div>
+      </section>
+
+      <section class="cs-section reveal" id="solution">
+        <span class="eyebrow">Solution</span>
+        <h2>The key <em>decisions</em></h2>
+        <div class="steps">
+          <div class="step"><div><h3>Dashboard</h3><p>One number (&quot;you’re owed ₹860&quot;) with the working shown: ₹620 + ₹333 − ₹93.</p></div></div>
+          <div class="step"><div><h3>Add expense in one sheet</h3><p>Amount, who paid, and a split that is equal, by share, by percentage or exact.</p></div></div>
+          <div class="step"><div><h3>Smart settle-up</h3><p>Simplifies 8 IOUs into 2 payments, with UPI links to pay.</p></div></div>
+          <div class="step"><div><h3>Guest members</h3><p>Flatmates can be tracked without ever creating an account. No daily limits, ever.</p></div></div>
+        </div>
+      </section>
+
+      <section class="cs-section reveal" id="process">
+        <span class="eyebrow">Process</span>
+        <h2>Board by <em>board</em></h2>
+        <div class="boards">
+          <figure class="cboard"><a href="../assets/img/ledger/02-problem.jpg" target="_blank" rel="noopener"><img src="../assets/img/ledger/02-problem.jpg" alt="Problem statement and context" loading="lazy"></a><figcaption><b>02</b> Problem statement and context</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/ledger/03-desk-research.jpg" target="_blank" rel="noopener"><img src="../assets/img/ledger/03-desk-research.jpg" alt="Research wall: sourced quotes and stats" loading="lazy"></a><figcaption><b>03</b> Research wall: sourced quotes and stats</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/ledger/04-competitive-audit.jpg" target="_blank" rel="noopener"><img src="../assets/img/ledger/04-competitive-audit.jpg" alt="Competitive audit: Splitwise, Tricount, Settle Up, spreadsheets" loading="lazy"></a><figcaption><b>04</b> Competitive audit: Splitwise, Tricount, Settle Up, spreadsheets</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/ledger/05-insights.jpg" target="_blank" rel="noopener"><img src="../assets/img/ledger/05-insights.jpg" alt="Insights and How Might We questions" loading="lazy"></a><figcaption><b>05</b> Insights and How Might We questions</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/ledger/06-proto-personas.jpg" target="_blank" rel="noopener"><img src="../assets/img/ledger/06-proto-personas.jpg" alt="Proto-personas: Priya, and Sam &amp; Jordan" loading="lazy"></a><figcaption><b>06</b> Proto-personas: Priya, and Sam &amp; Jordan</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/ledger/07-journey-map.jpg" target="_blank" rel="noopener"><img src="../assets/img/ledger/07-journey-map.jpg" alt="Month-end journey and pain points" loading="lazy"></a><figcaption><b>07</b> Month-end journey and pain points</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/ledger/08-user-flow-and-ia.jpg" target="_blank" rel="noopener"><img src="../assets/img/ledger/08-user-flow-and-ia.jpg" alt="User flow and information architecture" loading="lazy"></a><figcaption><b>08</b> User flow and information architecture</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/ledger/09-lofi-wireframes.jpg" target="_blank" rel="noopener"><img src="../assets/img/ledger/09-lofi-wireframes.jpg" alt="Lo-fi wireframes" loading="lazy"></a><figcaption><b>09</b> Lo-fi wireframes</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/ledger/10-hifi-annotated.jpg" target="_blank" rel="noopener"><img src="../assets/img/ledger/10-hifi-annotated.jpg" alt="Hi-fi dashboard, annotated" loading="lazy"></a><figcaption><b>10</b> Hi-fi dashboard, annotated</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/ledger/11-prototype-flow.jpg" target="_blank" rel="noopener"><img src="../assets/img/ledger/11-prototype-flow.jpg" alt="Prototype flow: add, split, settle" loading="lazy"></a><figcaption><b>11</b> Prototype flow: add, split, settle</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/ledger/12-visual-language.jpg" target="_blank" rel="noopener"><img src="../assets/img/ledger/12-visual-language.jpg" alt="Visual language: type, colour, components" loading="lazy"></a><figcaption><b>12</b> Visual language: type, colour, components</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="cs-section reveal" id="outcome">
+        <span class="eyebrow">Outcome</span>
+        <h2>Where it <em>stands</em></h2>
+        <div class="outcomes">
+          <div class="outcome"><b>8 → 2</b><span>IOUs simplified into two UPI payments</span></div>
+          <div class="outcome"><b>0</b><span>sign-ups needed for guest flatmates</span></div>
+          <div class="outcome"><b>15 s</b><span>target time to add an expense, to test next</span></div>
+        </div>
+        <p style="margin-top:1.4rem">This is a concept and hasn’t been usability-tested yet. Next: test with 5 flat groups (can they explain their balance without help, and add an expense in under 15 seconds?), then explore recurring bills and receipt scanning.</p>
+      </section>
+
+      <section class="cs-section reveal" id="learnings">
+        <span class="eyebrow">Learnings</span>
+        <h2>What I'd tell <em>past me</em></h2>
+        <div class="learn">
+          <div><h3>Explainability was the feature</h3><p>The maths line did more for trust than any visual polish.</p></div>
+          <div><h3>Design for the admin</h3><p>Solving for Priya, who runs the group, removed the sign-up problem for everyone else.</p></div>
+          <div><h3>Desk research has limits</h3><p>It gave strong pain points but little behavioural context. Interviews are next.</p></div>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <div class="wrap">
+    <a class="next" href="verify.html" data-cursor="Next case study →">
+      <span class="eyebrow">Next case study</span>
+      <strong>How Gen Z decides to <em>trust</em> AI →</strong>
+    </a>
+  </div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><div class="footer__in"><span>© <span data-year></span> Venkatarakshith Premanand</span><a href="mailto:pvenkat25012002@gmail.com">pvenkat25012002@gmail.com</a></div></div></footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

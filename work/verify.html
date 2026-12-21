@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify or Accept? — UX research · Venkatarakshith</title>
+  <meta name="description" content="A self-initiated UX research study on how Gen Z decides whether to trust AI answers, ending in a trust framework, four archetypes and design principles for AI products.">
+  <meta property="og:image" content="../assets/img/verify/01-cover.jpg">
+  <meta name="theme-color" content="#fffcf0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=4">
+  <script>try{var s=JSON.parse(localStorage.getItem("rk-a11y")||"{}");var d=document.documentElement;if(s.motion===false)d.dataset.motion="off";if(s.text)d.dataset.text=s.text;if(s.contrast)d.dataset.contrast="high";}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav__bar">
+      <a class="logo" href="../" aria-label="Venkatarakshith, home"><span class="logo__mark">R</span><span>Rakshith</span></a>
+      <ul class="nav__links" id="menu">
+        <li><a href="../#work" aria-current="page">Work</a></li>
+        <li><a href="../#process">Process</a></li>
+        <li><a href="../#path">Path</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--lilac nav__cta" href="../#contact">Let's talk <span class="arrow">→</span></a>
+      <button class="nav__toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+  <section class="cs-hero">
+    <div class="wrap">
+      <a class="back" href="../#work">← All work</a>
+      <span class="eyebrow reveal">Case study 06 · Verify or Accept? · Self-initiated</span>
+      <h1 class="reveal">Verify or accept? How Gen Z decides to <em>trust</em> AI</h1>
+      <p class="lead reveal">A literature-based research study into why what young people say about checking AI answers doesn’t match what they do, and what AI products should do about it.</p>
+      <dl class="cs-facts reveal">
+        <div><dt>Role</dt><dd>Solo UX researcher</dd></div>
+        <div><dt>Type</dt><dd>Research only · no UI</dd></div>
+        <div><dt>Timeline</dt><dd>3 weeks</dd></div>
+        <div><dt>Method</dt><dd>Literature review, synthesis</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap"><figure class="cs-cover reveal"><img src="../assets/img/verify/01-cover.jpg" alt="Verify or Accept? cover board"></figure></div>
+
+  <div class="wrap cs-layout">
+    <nav class="toc" aria-label="On this page">
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#outcome">Outcome</a></li>
+        <li><a href="#learnings">Learnings</a></li>
+      </ol>
+      <div class="toc__bar"><i></i></div>
+    </nav>
+
+    <article>
+      <section class="cs-section reveal" id="overview">
+        <span class="eyebrow">Overview</span>
+        <h2>Sceptical in principle, <em>accepting</em> in practice</h2>
+        <p>Gen Z grew up with AI answers built into search, homework and social feeds. AI tools present guesses in the same confident tone as facts, and citations can raise trust even when they’re fake.</p>
+        <p>The research questions: how much do Gen Z users say they verify AI answers, and how much do they actually do it? What makes them trust or doubt an answer? Which design cues help, or quietly hurt, good judgement?</p>
+        <blockquote class="pull">Citations raised trust even when they were random or fake. (Li &amp; Aral, 2025)</blockquote>
+      </section>
+
+      <section class="cs-section reveal" id="research">
+        <span class="eyebrow">Research</span>
+        <h2>What the <em>evidence</em> said</h2>
+        <p class="note">Desk research only: published surveys, studies and public reviews. No interviews yet, so every persona here is an assumption-based proto-persona.</p>
+        <div class="outcomes">
+          <div class="outcome"><b>62%</b><span>of Gen Z say they verify AI answers (Talker 2026, weaker opt-in evidence)</span></div>
+          <div class="outcome"><b>7.7%</b><span>always follow the links in AI Overviews (Semrush 2026)</span></div>
+          <div class="outcome"><b>47%</b><span>of confident-sounding LLM answers were wrong (Zhou et al., ACL 2024)</span></div>
+        </div>
+        <div class="learn" style="margin-top:1rem">
+          <div><h3>Verifying costs effort</h3><p>People verify when the stakes feel high, not when the answer is actually uncertain.</p></div>
+          <div><h3>Confidence is a design choice</h3><p>A fluent tone signals accuracy whether or not it’s earned.</p></div>
+          <div><h3>Citations work as decoration</h3><p>Their presence builds trust; their quality is rarely checked.</p></div>
+        </div>
+      </section>
+
+      <section class="cs-section reveal" id="solution">
+        <span class="eyebrow">Solution</span>
+        <h2>The key <em>decisions</em></h2>
+        <div class="steps">
+          <div class="step"><div><h3>Trust framework</h3><p>Two axes, stakes × perceived uncertainty, showing where verification happens. The positions are a hypothesis to test.</p></div></div>
+          <div class="step"><div><h3>Four archetypes</h3><p>Behavioural archetypes drawn from the synthesis.</p></div></div>
+          <div class="step"><div><h3>Design principles</h3><p>Show uncertainty, make checking cheap, earn citations.</p></div></div>
+          <div class="step"><div><h3>Interview guide</h3><p>Ready for the next phase of primary research.</p></div></div>
+        </div>
+      </section>
+
+      <section class="cs-section reveal" id="process">
+        <span class="eyebrow">Process</span>
+        <h2>Board by <em>board</em></h2>
+        <div class="boards">
+          <figure class="cboard"><a href="../assets/img/verify/02-research-brief.jpg" target="_blank" rel="noopener"><img src="../assets/img/verify/02-research-brief.jpg" alt="Brief, problem and research questions" loading="lazy"></a><figcaption><b>02</b> Brief, problem and research questions</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/verify/03-method.jpg" target="_blank" rel="noopener"><img src="../assets/img/verify/03-method.jpg" alt="Method and sources" loading="lazy"></a><figcaption><b>03</b> Method and sources</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/verify/04-key-numbers.jpg" target="_blank" rel="noopener"><img src="../assets/img/verify/04-key-numbers.jpg" alt="Key numbers" loading="lazy"></a><figcaption><b>04</b> Key numbers</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/verify/05-say-do-gap.jpg" target="_blank" rel="noopener"><img src="../assets/img/verify/05-say-do-gap.jpg" alt="The say–do gap: people say they check, but don’t" loading="lazy"></a><figcaption><b>05</b> The say–do gap: people say they check, but don’t</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/verify/06-affinity-map.jpg" target="_blank" rel="noopener"><img src="../assets/img/verify/06-affinity-map.jpg" alt="Affinity map of findings" loading="lazy"></a><figcaption><b>06</b> Affinity map of findings</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/verify/07-trust-framework.jpg" target="_blank" rel="noopener"><img src="../assets/img/verify/07-trust-framework.jpg" alt="Stakes × uncertainty trust framework" loading="lazy"></a><figcaption><b>07</b> Stakes × uncertainty trust framework</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/verify/08-archetypes.jpg" target="_blank" rel="noopener"><img src="../assets/img/verify/08-archetypes.jpg" alt="Four behavioural archetypes" loading="lazy"></a><figcaption><b>08</b> Four behavioural archetypes</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/verify/09-design-principles.jpg" target="_blank" rel="noopener"><img src="../assets/img/verify/09-design-principles.jpg" alt="Design principles for AI products" loading="lazy"></a><figcaption><b>09</b> Design principles for AI products</figcaption></figure>
+          <figure class="cboard"><a href="../assets/img/verify/10-gaps-and-interview-guide.jpg" target="_blank" rel="noopener"><img src="../assets/img/verify/10-gaps-and-interview-guide.jpg" alt="Research gaps and interview guide" loading="lazy"></a><figcaption><b>10</b> Research gaps and interview guide</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="cs-section reveal" id="outcome">
+        <span class="eyebrow">Outcome</span>
+        <h2>Where it <em>stands</em></h2>
+        <div class="outcomes">
+          <div class="outcome"><b>13</b><span>statistics synthesised from published research</span></div>
+          <div class="outcome"><b>4</b><span>behavioural archetypes</span></div>
+          <div class="outcome"><b>6</b><span>design principles for AI products</span></div>
+        </div>
+        <p style="margin-top:1.4rem">This is secondary research only; nobody was interviewed, and figures from different studies weren’t compared directly. Next: run the interview guide with 8–10 people aged 16–24, plus a think-aloud task with an AI answer that hides one subtle error.</p>
+      </section>
+
+      <section class="cs-section reveal" id="learnings">
+        <span class="eyebrow">Learnings</span>
+        <h2>What I'd tell <em>past me</em></h2>
+        <div class="learn">
+          <div><h3>The gap is the finding</h3><p>The say–do gap was the most useful insight, and the easiest to over-claim, so weaker evidence stays labelled.</p></div>
+          <div><h3>Research needs a &quot;so what&quot;</h3><p>That’s why the study ends in principles product teams can use.</p></div>
+          <div><h3>Labels aren’t enough</h3><p>Teens ask for AI labels, but labels alone don’t change behaviour.</p></div>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <div class="wrap">
+    <a class="next" href="clinic.html" data-cursor="Next case study →">
+      <span class="eyebrow">Next case study</span>
+      <strong>An AI front desk that knows when to <em>step aside</em> →</strong>
+    </a>
+  </div>
+  </main>
+
+  <footer class="footer"><div class="wrap"><div class="footer__in"><span>© <span data-year></span> Venkatarakshith Premanand</span><a href="mailto:pvenkat25012002@gmail.com">pvenkat25012002@gmail.com</a></div></div></footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
