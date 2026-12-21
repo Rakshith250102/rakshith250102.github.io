@@ -2,445 +2,528 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Venkatarakshith — Multidisciplinary Product Designer</title>
-  <meta name="description" content="Venkatarakshith (Rakshith) is a multidisciplinary Product Designer with 4+ years across SaaS, POS, HR-tech and government websites. UX research, UI, web design and motion. Open to on-site roles worldwide.">
-  <meta property="og:title" content="Venkatarakshith — Multidisciplinary Product Designer">
-  <meta property="og:description" content="Product, UX, web and motion design. 4+ years across SaaS, POS, HR-tech and gov-tech. Open to relocation.">
-  <meta property="og:image" content="assets/img/me.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Venkatarakshith — AI-Driven Product Designer</title>
+  <meta name="description" content="Venkatarakshith (Rakshith) is an AI-driven product designer from Chennai. 4+ years designing web and mobile products across retail, HR-tech, logistics and the public sector. Research-led, accessibility-first, faster with AI. Open to on-site roles worldwide.">
+  <meta property="og:title" content="Venkatarakshith — AI-Driven Product Designer">
+  <meta property="og:description" content="Product design for web and mobile, across retail, HR-tech, logistics and the public sector. Research-led, accessibility-first, faster with AI. Open to relocation.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#fffcf0">
+  <meta name="theme-color" content="#f4f1ea">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/home.css?v=26">
+  <script>try{var s=JSON.parse(localStorage.getItem('rk-a11y')||'{}');var d=document.documentElement;if(s.motion===false)d.dataset.motion='off';if(s.text)d.dataset.text=s.text;if(s.contrast)d.dataset.contrast='high';}catch(e){}</script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Venkatarakshith Premanand","alternateName":"Rakshith","jobTitle":"Product Designer","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/venkatarakshith-premanand-3719751ab/","https://www.behance.net/venkatarakshith","https://medium.com/@pvenkat25012002"]}
+  {"@context":"https://schema.org","@type":"Person","name":"Venkatarakshith Premanand","alternateName":"Rakshith","jobTitle":"AI-Driven Product Designer","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/venkatarakshith-premanand-3719751ab/","https://www.behance.net/venkatarakshith","https://medium.com/@pvenkat25012002"]}
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <div class="nav__bar">
-      <a class="logo" href="./" aria-label="Venkatarakshith, home">
-        <span class="logo__mark">R</span><span>Rakshith</span>
-      </a>
-      <ul class="nav__links" id="menu">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#process">Process</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <a class="btn btn--lilac nav__cta" href="#contact">Let's talk <span class="arrow">→</span></a>
-      <button class="nav__toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+  <!-- ============ FLOATING HEADER ============ -->
+  <header class="hdr" id="hdr">
+    <a class="brand" href="./" aria-label="Rakshith, home">Rakshith<span>.</span></a>
+
+    <div class="now" aria-hidden="true">
+      <span class="pip"><i></i><i></i></span>
+      <span class="now__label">Hello</span>
+      <span class="now__ring"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><circle class="prog" cx="10" cy="10" r="8"/></svg></span>
+    </div>
+
+    <nav class="hdr__nav" id="hdr-nav" aria-label="Primary">
+      <span class="hdr__blob" aria-hidden="true"></span>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#rules">Rules</a>
+      <a href="#path">Path</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hdr__end">
+      <button class="a11y-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6M12 15l3.5 6"/></svg>
+      </button>
+      <a class="btn btn--ink btn--s hdr__cta mag" href="#contact">Let's talk</a>
+      <button class="hdr__menu" aria-expanded="false" aria-controls="hdr-nav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+
+    <div class="a11y" id="a11y-panel" role="dialog" aria-label="Accessibility settings" hidden>
+      <p class="a11y__title">Make it yours</p>
+      <div class="a11y__row">
+        <span id="lbl-motion">Motion</span>
+        <button class="switch" role="switch" aria-checked="true" aria-labelledby="lbl-motion" data-set="motion"><i></i></button>
+      </div>
+      <div class="a11y__row">
+        <span id="lbl-contrast">High contrast</span>
+        <button class="switch" role="switch" aria-checked="false" aria-labelledby="lbl-contrast" data-set="contrast"><i></i></button>
+      </div>
+      <div class="a11y__row">
+        <span id="lbl-text">Text size</span>
+        <div class="seg" role="group" aria-labelledby="lbl-text">
+          <button data-text="" aria-pressed="true">A</button><button data-text="l" aria-pressed="false">A+</button><button data-text="xl" aria-pressed="false">A++</button>
+        </div>
+      </div>
+      <p class="a11y__note">Saved on this device. Your system's reduce-motion setting is respected too.</p>
     </div>
   </header>
 
   <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="mp mp--1" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M1 1l15 7.2-6.6 1.9L6.4 17z" fill="#0f3d33" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Research</span></div>
-      <div class="mp mp--2" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M1 1l15 7.2-6.6 1.9L6.4 17z" fill="#5b3fa6" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Prototype</span></div>
-      <div class="mp mp--3" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M1 1l15 7.2-6.6 1.9L6.4 17z" fill="#c2410c" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Ship it</span></div>
-      <div class="note note--a" aria-hidden="true">Talk to users before pixels.<small>Rule no. 01</small></div>
-      <div class="note note--b" aria-hidden="true">Make it obvious. Then make it lovely.<small>Rule no. 02</small></div>
 
-      <div class="wrap">
-        <div class="hero__top reveal">
-          <span class="chip"><span class="dot"></span>Open to on-site roles worldwide</span>
-          <span class="chip">Product · UX · Web · Motion</span>
-        </div>
-        <h1 class="hero__title reveal" style="--d:.1s">
-          <span class="line">I design <span class="hero__face"><img src="assets/img/me.jpg" alt="Portrait of Rakshith"></span> products</span>
-          <span class="line">people
-            <span class="sr-only">actually enjoy.</span>
-            <span class="hero__rotator" aria-hidden="true">
-              <span>actually enjoy.</span>
-              <span>instantly trust.</span>
-              <span>love to use.</span>
-              <span>come back to.</span>
-              <svg class="squiggle" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 60 2, 110 18, 160 9 S 250 4, 296 11"/></svg>
-            </span>
-          </span>
+    <!-- ============ HERO ============ -->
+    <section class="hero" data-section="Hello" aria-labelledby="hero-title">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__copy">
+        <p class="token" aria-hidden="true"><span class="token__sw"></span>#F4F1EA · canvas</p>
+        <p class="eyebrow"><span class="dot"></span>Venkatarakshith · AI-driven product designer</p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="ln"><span>I design <span class="sel">products<span class="sel__h" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span class="sel__dim" aria-hidden="true"></span></span></span></span>
+          <span class="ln"><span>for humans who</span></span>
+          <span class="ln"><span>just want it to <em class="mark">work.</em></span></span>
         </h1>
-        <p class="hero__sub reveal" style="--d:.2s">
-          I'm <strong>Venkatarakshith</strong>, a multidisciplinary product designer with 4+ years across SaaS, point-of-sale, HR-tech and government websites. I take products from the first research sticky note all the way to developer handoff. Right now I design gov-tech web experiences at <strong>Granicus</strong>.
-        </p>
-        <div class="hero__ctas reveal" style="--d:.3s">
-          <a class="btn" href="#work">See selected work <span class="arrow">↓</span></a>
-          <a class="btn btn--ghost" href="#contact">Say hello</a>
+        <p class="hero__lede">Four years of apps, websites and platforms that people use every day, from HR tools to driver apps to public-sector sites. Research first, accessibility by default, and AI to get through the busywork faster, so more time goes into the decisions that matter.</p>
+
+        <div class="prompt" aria-hidden="true">
+          <div class="prompt__bar"><span class="prompt__spark">✦</span><span class="prompt__text"></span><span class="prompt__caret"></span></div>
+          <div class="prompt__out"></div>
         </div>
+
+        <div class="hero__cta">
+          <a class="btn btn--ink mag" href="#work">See the work <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--line mag" href="#process">How I work</a>
+        </div>
+      </div>
+
+      <!-- Draggable desk. Keyboard: focus an object, move with arrow keys. -->
+      <div class="desk" id="desk" role="group" aria-label="Desk of draggable objects. Focus one and use the arrow keys to move it.">
+        <div class="obj obj--comp" tabindex="0" data-x="70" data-y="12" data-r="-4" data-tx="66" data-ty="14" data-tr="0" aria-label="Figma component: Button, primary">
+          <p class="comp__head"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l6 6-6 6-6-6z"/></svg>Button / Primary</p>
+          <span class="comp__btn">Get started</span>
+          <p class="comp__props"><span>State</span><b>Hover</b><span>Size</span><b>L</b></p>
+        </div>
+        <div class="obj obj--note y" tabindex="0" data-x="84" data-y="54" data-r="6" data-tx="66" data-ty="56" data-tr="0" aria-label="Sticky note: Talk to 5 real users before lunch.">Talk to 5 real users before lunch.</div>
+        <div class="obj obj--cmd" tabindex="0" data-x="91" data-y="30" data-r="7" data-tx="88" data-ty="14" data-tr="0" aria-label="Prompt card: make it less boring"><span>/</span>make it less boring</div>
+        <div class="obj obj--spark" tabindex="0" data-x="62" data-y="62" data-r="0" data-tx="88" data-ty="58" data-tr="0" aria-label="Sparkle sticker">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c2 14 8 20 22 22-14 2-20 8-22 22-2-14-8-20-22-22 14-2 20-8 22-22z"/><path d="M50 40c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z"/></svg>
+        </div>
+      </div>
+
+      <div class="desk__tools" role="group" aria-label="Desk layout">
+        <button class="tool" data-mode="mess" aria-pressed="true" title="Scatter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l4-3 3 4M14 4l6 2-2 5M5 15l5 1-1 5M15 14l5 3-3 4"/></svg><span class="sr">Scatter the desk</span></button>
+        <button class="tool" data-mode="tidy" aria-pressed="false" title="Tidy up"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="sr">Tidy the desk</span></button>
+        <span class="tool__hint">psst, everything on this desk moves</span>
+      </div>
+
+      <div class="hero__foot">
+        <span><i class="live"></i>Open to on-site roles worldwide</span>
+        <span class="hide-s">Chennai, IN → wherever the good problems are</span>
+        <a href="#work" class="scrollcue">Scroll <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-label="Teams and brands I've designed for">
-      <p class="eyebrow marquee__label">Teams &amp; brands I've designed for</p>
-      <div class="marquee__track" aria-hidden="true">
-        <div class="marquee__item"><span>Granicus</span><i>✦</i><span>OneHubPOS</span><i>✦</i><span>Sagous Software</span><i>✦</i><span>Social Sage, Melbourne</span><i>✦</i><span>Fika Creatives</span><i>✦</i><span>CaratLane</span><i>✦</i><span>Promed Hospital</span><i>✦</i></div>
-        <div class="marquee__item"><span>Granicus</span><i>✦</i><span>OneHubPOS</span><i>✦</i><span>Sagous Software</span><i>✦</i><span>Social Sage, Melbourne</span><i>✦</i><span>Fika Creatives</span><i>✦</i><span>CaratLane</span><i>✦</i><span>Promed Hospital</span><i>✦</i></div>
-      </div>
-    </div>
-
-    <!-- ============ WORK ============ -->
-    <section class="section" id="work">
+    <!-- ============ WORK: CARD DECK ============ -->
+    <section class="work" id="work" data-section="Work" aria-labelledby="work-title">
       <div class="wrap">
-        <div class="section__head reveal">
-          <div>
-            <span class="eyebrow">(01) Selected work</span>
-            <h2>Things I've <em>shipped</em></h2>
-          </div>
-          <p>Case studies across retail, HR-tech, logistics and public-sector web. Every one starts with real people and ends with something shipped.</p>
+        <div class="sec-head">
+          <p class="kicker">01 — Selected work</p>
+          <h2 id="work-title">Eight projects. Real problems.<br><em>Measurable change.</em></h2>
+          <p class="sec-head__aside">Shipped client work, plus self-initiated studies where I chase the problems I care about. Pick a card. Each one opens a two-minute story: what was asked, what was really wrong, and what changed.</p>
         </div>
+      </div>
 
-        <div class="stack">
-          <a class="card card--pos" href="work/pos.html" style="--i:0" data-cursor="View case study →">
-            <div class="card__body">
-              <div>
-                <div class="card__meta"><span class="card__num">01 — OneHubPOS · 2024–25</span></div>
-                <h3>A white-label POS for retail &amp; restaurants</h3>
-                <p>One checkout system that can wear any brand, built around how cashiers actually move during a lunch rush.</p>
-                <div class="card__tags"><span class="chip">Research</span><span class="chip">Android</span><span class="chip">Design system</span></div>
-              </div>
-              <div>
-                <div class="card__stat"><b>30%</b><span>faster checkouts in usability tests</span></div>
-                <p class="card__go" style="margin-top:1.2rem"><span>↗</span>Read case study</p>
-              </div>
-            </div>
-            <div class="card__media"><img src="assets/img/pos-1.jpg" alt="POS terminal showing the redesigned checkout screen" loading="lazy"></div>
-          </a>
-
-          <a class="card card--gov" href="work/granicus.html" style="--i:1" data-cursor="View case study →">
-            <div class="card__body">
-              <div>
-                <div class="card__meta"><span class="card__num">02 — Granicus · 2025–now</span></div>
-                <h3>Government websites people can actually use</h3>
-                <p>End-to-end web design for public-sector clients: discovery workshops, information architecture, accessible UI and developer handoff.</p>
-                <div class="card__tags"><span class="chip">UX workshops</span><span class="chip">IA</span><span class="chip">Accessibility</span></div>
-              </div>
-              <div>
-                <div class="card__stat"><b>AA</b><span>accessibility-first, WCAG-guided layouts</span></div>
-                <p class="card__go" style="margin-top:1.2rem"><span>↗</span>Read case study</p>
-              </div>
-            </div>
-            <div class="card__media">
-              <div class="browser" aria-hidden="true">
-                <div class="browser__bar"><i></i><i></i><i></i><b>yourcity.gov</b></div>
-                <div class="browser__page">
-                  <div class="gov-hero"><strong>What do you need help with today?</strong><div class="gov-search"><span>Search “bin collection”, “permits”…</span><em>Search</em></div></div>
-                  <div class="gov-tiles"><div>Pay a bill</div><div>Apply for a permit</div><div>Report an issue</div></div>
-                  <div class="gov-a11y"><span>Contrast 7:1</span><span>Keyboard-first</span><span>Plain language</span><span>Screen-reader tested</span></div>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <a class="card card--hrms" href="work/hrms.html" style="--i:2" data-cursor="View case study →">
-            <div class="card__body">
-              <div>
-                <div class="card__meta"><span class="card__num">03 — Sagous Software · 2023</span></div>
-                <h3>An HR system teams can make their own</h3>
-                <p>A customisable HRMS for payroll, attendance and leave, designed as the sole designer from research to final UI.</p>
-                <div class="card__tags"><span class="chip">Competitor analysis</span><span class="chip">Web + Android</span><span class="chip">White-label</span></div>
-              </div>
-              <div>
-                <div class="card__stat"><b>30%</b><span>faster HR workflows reported after rollout</span></div>
-                <p class="card__go" style="margin-top:1.2rem"><span>↗</span>Read case study</p>
-              </div>
-            </div>
-            <div class="card__media"><img src="assets/img/hrms-1.jpg" alt="HRMS mobile app showing check-in and leave balance" loading="lazy"></div>
-          </a>
-
-          <a class="card card--merchant" href="work/merchant.html" style="--i:3" data-cursor="View case study →">
-            <div class="card__body">
-              <div>
-                <div class="card__meta"><span class="card__num">04 — OneHubPOS · 2024</span></div>
-                <h3>Your whole store, in one pocket</h3>
-                <p>A merchant app for menus, inventory, staff time-tracking and sales reports, made for owners who are always on their feet.</p>
-                <div class="card__tags"><span class="chip">iOS + Android</span><span class="chip">Dashboards</span><span class="chip">Data viz</span></div>
-              </div>
-              <div>
-                <div class="card__stat"><b>4-in-1</b><span>menu, inventory, staff &amp; sales in a single app</span></div>
-                <p class="card__go" style="margin-top:1.2rem"><span>↗</span>Read case study</p>
-              </div>
-            </div>
-            <div class="card__media"><img src="assets/img/merchant-1.jpg" alt="Merchant app screens: sales overview, store hub and store selector" loading="lazy"></div>
-          </a>
-
-          <a class="card card--delivery" href="work/delivery.html" style="--i:4" data-cursor="View case study →">
-            <div class="card__body">
-              <div>
-                <div class="card__meta"><span class="card__num">05 — Mylapore Express · 2024</span></div>
-                <h3>The last mile, without the guesswork</h3>
-                <p>A driver app with clear order details, photo proof of delivery and automatic hand-off to the next stop.</p>
-                <div class="card__tags"><span class="chip">Field research</span><span class="chip">iOS + Android</span><span class="chip">User flows</span></div>
-              </div>
-              <div>
-                <div class="card__stat"><b>0 taps</b><span>to reach the next order after delivery</span></div>
-                <p class="card__go" style="margin-top:1.2rem"><span>↗</span>Read case study</p>
-              </div>
-            </div>
-            <div class="card__media"><img src="assets/img/delivery-1.jpg" alt="Delivery driver app: route list, order details and delivered confirmation" loading="lazy"></div>
-          </a>
+      <div class="deck-switch" role="tablist" aria-label="Which work to show">
+          <span class="deck-switch__pill" aria-hidden="true"></span>
+          <button role="tab" id="dt1" aria-controls="deck" aria-selected="true">Client work <i>4</i></button>
+          <button role="tab" id="dt2" aria-controls="deck2" aria-selected="false" tabindex="-1">Self-initiated <i>4</i></button>
         </div>
+      <div class="deck-wrap">
+        <ul class="deck" id="deck" role="tabpanel" aria-labelledby="dt1">
+          <li class="dcard" data-case="pos" style="--i:0">
+            <button class="dcard__btn" aria-label="Open the OneHubPOS point-of-sale story">
+              <span class="dcard__img"><img src="assets/img/pos-1.jpg" alt="" loading="lazy" width="1200" height="900"></span>
+              <span class="dcard__meta"><span>01 · OneHubPOS</span><span>2024–25</span></span>
+              <span class="dcard__title">One sales system that wears any brand</span>
+              <span class="dcard__stat"><b>30%</b> faster core tasks in usability tests</span>
+            </button>
+          </li>
+          <li class="dcard" data-case="hrms" style="--i:1">
+            <button class="dcard__btn" aria-label="Open the Sagous HRMS story">
+              <span class="dcard__img"><img src="assets/img/hrms-1.jpg" alt="" loading="lazy" width="1200" height="900"></span>
+              <span class="dcard__meta"><span>02 · Sagous Software</span><span>2023</span></span>
+              <span class="dcard__title">An HR system every company can make its own</span>
+              <span class="dcard__stat"><b>30%</b> less time on HR workflows</span>
+            </button>
+          </li>
+          <li class="dcard" data-case="merchant" style="--i:2">
+            <button class="dcard__btn" aria-label="Open the OneHubPOS merchant app story">
+              <span class="dcard__img"><img src="assets/img/merchant-1.jpg" alt="" loading="lazy" width="1200" height="900"></span>
+              <span class="dcard__meta"><span>03 · OneHubPOS</span><span>2024</span></span>
+              <span class="dcard__title">The whole store, in one pocket</span>
+              <span class="dcard__stat"><b>4-in-1</b> menu, stock, staff &amp; sales</span>
+            </button>
+          </li>
+          <li class="dcard" data-case="delivery" style="--i:3">
+            <button class="dcard__btn" aria-label="Open the Mylapore Express driver app story">
+              <span class="dcard__img"><img src="assets/img/delivery-1.jpg" alt="" loading="lazy" width="1200" height="900"></span>
+              <span class="dcard__meta"><span>04 · Mylapore Express</span><span>2024</span></span>
+              <span class="dcard__title">The last mile, without the guesswork</span>
+              <span class="dcard__stat"><b>0</b> taps between one job and the next</span>
+            </button>
+          </li>
+        </ul>
+        <ul class="deck" id="deck2" role="tabpanel" aria-labelledby="dt2" hidden>
+          <li class="dcard" data-case="ledger" style="--i:0">
+            <button class="dcard__btn" aria-label="Open the Ledger story">
+              <span class="dcard__img"><img src="assets/img/ledger/01-cover.jpg" alt="" loading="lazy" width="720" height="450"></span>
+              <span class="dcard__meta"><span>05 · Ledger</span><span>Web app</span></span>
+              <span class="dcard__title">Splitting bills without the awkward conversation</span>
+              <span class="dcard__stat"><b>8 → 2</b> IOUs settled in two payments</span>
+            </button>
+          </li>
+          <li class="dcard" data-case="verify" style="--i:1">
+            <button class="dcard__btn" aria-label="Open the Verify or Accept research story">
+              <span class="dcard__img"><img src="assets/img/verify/01-cover.jpg" alt="" loading="lazy" width="672" height="420"></span>
+              <span class="dcard__meta"><span>06 · Verify or Accept</span><span>Research</span></span>
+              <span class="dcard__title">Why Gen Z says it checks AI answers, but doesn't</span>
+              <span class="dcard__stat"><b>62% vs 7.7%</b> say vs do</span>
+            </button>
+          </li>
+          <li class="dcard" data-case="clinic" style="--i:2">
+            <button class="dcard__btn" aria-label="Open the Clinic Copilot story">
+              <span class="dcard__img"><img src="assets/img/clinic/01-cover.jpg" alt="" loading="lazy" width="672" height="420"></span>
+              <span class="dcard__meta"><span>07 · Clinic Copilot</span><span>AI UX</span></span>
+              <span class="dcard__title">An AI front desk that knows when to step aside</span>
+              <span class="dcard__stat"><b>1 tap</b> to a real person, from any screen</span>
+            </button>
+          </li>
+          <li class="dcard" data-case="civic" style="--i:3">
+            <button class="dcard__btn" aria-label="Open the Civic Pay story">
+              <span class="dcard__img"><img src="assets/img/civic/01-cover.jpg" alt="" loading="lazy" width="2000" height="1250"></span>
+              <span class="dcard__meta"><span>08 · Civic Pay</span><span>Accessibility</span></span>
+              <span class="dcard__title">Paying a parking ticket, minus the obstacle course</span>
+              <span class="dcard__stat"><b>9 → 4</b> steps, built to WCAG 2.2</span>
+            </button>
+          </li>
+        </ul>
+        <p class="deck__hint" aria-hidden="true"><span class="hint-desk">Hover a card · click to open its story</span><span class="hint-touch">Swipe through · tap to open</span></p>
+      </div>
 
-        <div class="section__head reveal" style="margin:clamp(4rem,8vw,6rem) 0 0">
-          <div>
-            <span class="eyebrow">Self-initiated</span>
-            <h3 style="font-size:var(--fs-h3)">In the <em>studio</em> right now</h3>
-          </div>
-          <p>Concept projects I'm designing to push into new problem spaces. Case studies land here soon.</p>
-        </div>
-        <div class="studio">
-          <article class="studio__item reveal">
-            <span class="studio__state">In progress</span>
-            <h3>Civic, <em>simplified</em></h3>
-            <p>An accessibility-first redesign of a city services portal: plain language, WCAG 2.2 AA and a task-first navigation tested with real residents.</p>
-          </article>
-          <article class="studio__item reveal" style="--d:.1s">
-            <span class="studio__state">In progress</span>
-            <h3>A copilot for <em>shop owners</em></h3>
-            <p>An AI assistant inside a merchant app that answers “how did we do today?” and turns insights into one-tap actions.</p>
-          </article>
-          <article class="studio__item reveal" style="--d:.2s">
-            <span class="studio__state">In progress</span>
-            <h3>Paper, a <em>design system</em></h3>
-            <p>An open, token-based design system with Figma variables and coded components, documented the way I'd want to use it.</p>
-          </article>
+      <div class="wrap">
+        <div class="tally">
+          <div><b data-count="4" data-suffix="+">0</b><span>years designing products people use every day</span></div>
+          <div><b data-count="5">0</b><span>industries: retail, hospitality, HR, delivery, public sector</span></div>
+          <div><b data-count="30" data-suffix="%">0</b><span>less time on core tasks, measured in two redesigns</span></div>
+          <div><b data-count="4">0</b><span>languages: English, Tamil, Hindi, Telugu</span></div>
         </div>
       </div>
     </section>
 
     <!-- ============ PROCESS ============ -->
-    <section class="section process" id="process">
+    <section class="process" id="process" data-section="Process" aria-labelledby="process-title">
       <div class="wrap">
-        <div class="section__head reveal">
-          <div>
-            <span class="eyebrow">(02) Process</span>
-            <h2>How an idea becomes a <em>product</em></h2>
-          </div>
-          <p>Five stages, never strictly in order. Scroll through to see what each one looks like on my canvas.</p>
+        <div class="sec-head">
+          <p class="kicker">02 — How I work</p>
+          <h2 id="process-title">From a messy brief<br>to a <em>shipped product.</em></h2>
+          <p class="sec-head__aside">Five steps, no magic. AI speeds up the slow, repetitive parts. The listening, the judgement and the taste stay human.</p>
         </div>
 
-        <div class="story">
-          <ol class="story__steps" aria-label="Process steps">
-            <li>Discover</li><li>Define</li><li>Design</li><li>Validate</li><li>Ship</li>
-          </ol>
+        <div class="steps" role="tablist" aria-label="Process steps">
+          <button role="tab" id="s1" aria-controls="sp1" aria-selected="true"><span class="seg" aria-hidden="true"><b></b></span><span class="st__row"><i>01</i>Discover</span><small>Listen first</small></button>
+          <button role="tab" id="s2" aria-controls="sp2" aria-selected="false" tabindex="-1"><span class="seg" aria-hidden="true"><b></b></span><span class="st__row"><i>02</i>Define</span><small>Name the real problem</small></button>
+          <button role="tab" id="s3" aria-controls="sp3" aria-selected="false" tabindex="-1"><span class="seg" aria-hidden="true"><b></b></span><span class="st__row"><i>03</i>Design</span><small>Lo-fi to hi-fi</small></button>
+          <button role="tab" id="s4" aria-controls="sp4" aria-selected="false" tabindex="-1"><span class="seg" aria-hidden="true"><b></b></span><span class="st__row"><i>04</i>Test</span><small>Prove it with people</small></button>
+          <button role="tab" id="s5" aria-controls="sp5" aria-selected="false" tabindex="-1"><span class="seg" aria-hidden="true"><b></b></span><span class="st__row"><i>05</i>Ship</span><small>Hand off, then watch</small></button>
+        </div>
 
-          <div class="story__stage" aria-hidden="true">
-            <div class="board">
-              <span class="board__tag">01 / 05 — Discover</span>
-              <div class="board__scene s1 is-active">
-                <div>“Checkout takes forever at lunch”</div><div>Cashiers tap 9× per order</div><div>Owners want their own brand</div>
-                <div>Menus change daily</div><div>Staff learn on the job</div><div>Need it to work offline</div>
-              </div>
-              <div class="board__scene s2">
-                <div class="flow">
-                  <b>Scan item</b><i></i><b class="dia"><span>Promo?</span></b><i></i>
-                  <b>Pay</b>
-                </div>
-              </div>
-              <div class="board__scene s3">
-                <div class="wf"><i class="w60"></i><i class="w40"></i><i class="blk"></i><div class="two"><i></i><i></i></div><i></i><i class="w60"></i><i class="btn"></i></div>
-              </div>
-              <div class="board__scene s4">
-                <div class="ui">
-                  <span class="ui__hi">Good morning, Priya</span>
-                  <span class="ui__big">Today's sales</span>
-                  <div class="ui__card">Gross revenue<b>$4,820</b>↑ 12% vs last Tue</div>
-                  <div class="ui__row"><div>142 orders</div><div>3 low-stock</div></div>
-                  <div class="ui__btn">Charge $36.50</div>
-                </div>
-                <span class="pin pin--a">✓ 5/5 tasks completed</span>
-                <span class="pin pin--b">Contrast AA ✓</span>
-              </div>
-              <div class="board__scene s5">
-                <div>
-                  <div class="ship__check"><svg width="44" height="44" viewBox="0 0 44 44"><path d="M11 23l7 7 15-16" fill="none" stroke="#fffcf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                  <div class="ship__rows">
-                    <div>Specs &amp; redlines <b>Done</b></div>
-                    <div>Components in Figma <b>Synced</b></div>
-                    <div>Dev Q&amp;A <b>Resolved</b></div>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="step" role="tabpanel" id="sp1" aria-labelledby="s1">
+          <div class="stage stage--notes" aria-hidden="true">
+            <span class="sn" style="--x:8%;--y:14%;--r:-6deg">“I keep a spreadsheet on the side”</span>
+            <span class="sn b" style="--x:40%;--y:8%;--r:4deg">“Sign-up took me ages”</span>
+            <span class="sn" style="--x:66%;--y:22%;--r:-3deg">“I just call support”</span>
+            <span class="sn b" style="--x:18%;--y:52%;--r:5deg">“Where's last week's data?”</span>
+            <span class="sn" style="--x:52%;--y:56%;--r:-5deg">“Too many steps to do one thing”</span>
+            <span class="stage__cap">38 notes → 6 themes</span>
           </div>
-
-          <div class="story__texts">
-            <article class="story__text" data-label="Discover">
-              <span class="eyebrow">01 · Discover</span>
-              <h3>Start with <em>people</em>, not pixels</h3>
-              <p>Stakeholder interviews, contextual observation and competitor teardowns. I want to see the real job before I touch a frame: a cashier at rush hour, an HR manager at month-end.</p>
-            </article>
-            <article class="story__text" data-label="Define">
-              <span class="eyebrow">02 · Define</span>
-              <h3>Turn noise into a <em>clear</em> problem</h3>
-              <p>Affinity maps, journey maps and user flows shrink a messy brief into a few sharp problem statements, so the team agrees on what success means before we design anything.</p>
-            </article>
-            <article class="story__text" data-label="Design">
-              <span class="eyebrow">03 · Design</span>
-              <h3>Wireframe fast, <em>polish</em> late</h3>
-              <p>Low-fi first to get the structure and hierarchy right, then high-fidelity UI built on reusable components and tokens, so white-label and multi-brand needs come for free.</p>
-            </article>
-            <article class="story__text" data-label="Validate">
-              <span class="eyebrow">04 · Validate</span>
-              <h3>Let users <em>break</em> it early</h3>
-              <p>Usability tests with real staff, accessibility checks for contrast, keyboard use and screen readers, plus analytics from GA4, Clarity and Hotjar. I iterate until the hesitation is gone.</p>
-            </article>
-            <article class="story__text" data-label="Ship">
-              <span class="eyebrow">05 · Ship</span>
-              <h3>Hand off like a <em>teammate</em></h3>
-              <p>Annotated specs, Figma dev mode, edge cases and empty states all documented. I stay in the loop during build, because the real design review happens in the browser.</p>
-            </article>
+          <div class="step__copy">
+            <h3>Listen before drawing anything.</h3>
+            <p>Interviews, field visits and watching people do the real job. I want to hear the workaround people are embarrassed about, because that's where the real problem lives.</p>
+            <ul class="tools"><li>User interviews</li><li>Field visits</li><li>FigJam</li><li class="ai">Claude for synthesis</li></ul>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ============ NUMBERS ============ -->
-    <section class="section" aria-labelledby="numbers-h">
-      <div class="dark section">
-        <div class="wrap">
-          <div class="section__head reveal">
-            <div>
-              <span class="eyebrow">(03) In numbers</span>
-              <h2 id="numbers-h">Small details, <em>real</em> impact</h2>
-            </div>
-            <p>Four-plus years of designing for retail floors, HR desks, delivery drivers and city residents.</p>
+        <div class="step" role="tabpanel" id="sp2" aria-labelledby="s2" hidden>
+          <div class="stage stage--flow" aria-hidden="true">
+            <span class="fb" style="--x:6%;--y:40%">Sign up</span><span class="fa" style="--x:26%;--y:47%"></span>
+            <span class="fb" style="--x:34%;--y:40%">Verify</span><span class="fa" style="--x:54%;--y:47%"></span>
+            <span class="fb hot" style="--x:62%;--y:40%">Start using</span>
+            <span class="fb ghost" style="--x:34%;--y:72%">Extra form ✕</span>
+            <span class="stage__cap">One clear problem statement</span>
           </div>
-          <div class="stats reveal">
-            <div class="stat"><b>4<sup>+</sup></b><span>years designing digital products &amp; websites</span></div>
-            <div class="stat"><b>5</b><span>industries: SaaS, retail, hospitality, HR &amp; public sector</span></div>
-            <div class="stat"><b>30<sup>%</sup></b><span>faster POS checkouts after redesign</span></div>
-            <div class="stat"><b>4</b><span>languages: English, Tamil, Hindi &amp; Telugu</span></div>
+          <div class="step__copy">
+            <h3>Turn noise into one sharp problem.</h3>
+            <p>Journey maps and user flows shrink a messy brief into a few problem statements the whole team agrees on, so we know what "done" means before anyone opens Figma.</p>
+            <ul class="tools"><li>Journey maps</li><li>User flows</li><li>Success metrics</li><li class="ai">ChatGPT for edge cases</li></ul>
+          </div>
+        </div>
+
+        <div class="step" role="tabpanel" id="sp3" aria-labelledby="s3" hidden>
+          <div class="stage stage--ui" aria-hidden="true">
+            <div class="wf"><i></i><i></i><i class="s"></i><i class="s"></i><i class="btn"></i></div>
+            <span class="wf__arrow">→</span>
+            <div class="ui"><p>Your projects</p><div class="ui__row"><b>Website</b><span>Live</span></div><div class="ui__row"><b>Mobile app</b><span class="w">In review</span></div><span class="ui__btn">Continue</span></div>
+            <span class="stage__cap">Lo-fi fast, polish late</span>
+          </div>
+          <div class="step__copy">
+            <h3>Wireframe fast, polish late.</h3>
+            <p>Rough layouts first so ideas are cheap to throw away, then a real design system: tokens, components and states that developers can trust.</p>
+            <ul class="tools"><li>Figma</li><li>Design systems</li><li class="ai">Figma AI</li><li class="ai">Midjourney for moodboards</li></ul>
+          </div>
+        </div>
+
+        <div class="step" role="tabpanel" id="sp4" aria-labelledby="s4" hidden>
+          <div class="stage stage--test" aria-hidden="true">
+            <div class="phone"><span class="phone__bar"></span><span class="phone__card"></span><span class="phone__card s"></span><span class="phone__cta">Confirm</span><span class="tap"></span></div>
+            <div class="score"><b>5 / 5</b><span>tasks completed</span><b>AA</b><span>contrast checked</span></div>
+            <span class="stage__cap">Real people, real devices</span>
+          </div>
+          <div class="step__copy">
+            <h3>Put it in real hands, early.</h3>
+            <p>Clickable prototypes on the actual devices people use: laptops at a desk, phones on the move. Watch where they hesitate, fix it, test again.</p>
+            <ul class="tools"><li>Clickable prototypes</li><li>Usability tests</li><li>Accessibility checks</li><li class="ai">Figma Make</li></ul>
+          </div>
+        </div>
+
+        <div class="step" role="tabpanel" id="sp5" aria-labelledby="s5" hidden>
+          <div class="stage stage--ship" aria-hidden="true">
+            <ul class="check"><li>Specs &amp; redlines</li><li>Empty &amp; error states</li><li>Tokens synced</li><li>Reviewed in the browser</li></ul>
+            <span class="ship">Shipped ✓</span>
+            <span class="stage__cap">Then watch, learn, repeat</span>
+          </div>
+          <div class="step__copy">
+            <h3>Hand off, then stay in the room.</h3>
+            <p>Annotated specs, edge cases and empty states, all documented. I stay close during build, because the real design review happens in the browser.</p>
+            <ul class="tools"><li>Dev Mode specs</li><li>Edge &amp; empty states</li><li>QA in the browser</li></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ SERVICES ============ -->
-    <section class="section" style="padding-top:0">
+    <!-- ============ HOUSE RULES ============ -->
+    <section class="rules" id="rules" data-section="Rules" aria-labelledby="rules-title">
       <div class="wrap">
-        <div class="section__head reveal">
-          <div>
-            <span class="eyebrow">(04) What I do</span>
-            <h2>One designer, <em>three</em> toolkits</h2>
-          </div>
-          <p>Product thinking, web craft and motion, all under one roof. That means fewer handoffs and more coherent experiences.</p>
+        <div class="sec-head">
+          <p class="kicker">03 — What I believe</p>
+          <h2 id="rules-title">Four rules I'd tattoo<br>on a <em>design system.</em></h2>
+          <p class="sec-head__aside">Each one comes with something to poke. Go on, they don't bite.</p>
         </div>
-        <div class="services">
-          <article class="service reveal">
-            <div class="service__icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#17150f" stroke-width="2"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 25h4"/></svg></div>
-            <h3>Product <em>design</em></h3>
-            <p>Research-led UX and UI for SaaS, B2B and mobile apps, from discovery and flows to design systems.</p>
-            <ul><li>User research</li><li>IA</li><li>Prototyping</li><li>Design systems</li><li>Usability testing</li></ul>
-          </article>
-          <article class="service reveal" style="--d:.1s">
-            <div class="service__icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#17150f" stroke-width="2"><rect x="3" y="6" width="26" height="20" rx="3"/><path d="M3 11h26M7 8.5h.01M10 8.5h.01"/></svg></div>
-            <h3>Web <em>design</em> &amp; build</h3>
-            <p>Accessible, responsive websites, designed in Figma and shipped on no-code platforms, with SEO baked in.</p>
-            <ul><li>WCAG</li><li>Framer</li><li>Webflow</li><li>Wix Studio</li><li>Shopify</li><li>SEO</li></ul>
-          </article>
-          <article class="service reveal" style="--d:.2s">
-            <div class="service__icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#17150f" stroke-width="2"><circle cx="16" cy="16" r="11"/><path d="M5 16c6-6 16 6 22 0"/></svg></div>
-            <h3>Motion &amp; <em>3D</em></h3>
-            <p>Micro-interactions and motion that explain, delight and guide, plus 3D for hero moments.</p>
-            <ul><li>Rive</li><li>Lottie</li><li>After Effects</li><li>Spline</li><li>Blender</li></ul>
-          </article>
+
+        <div class="tabs" role="tablist" aria-label="Design rules">
+          <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><i>01</i>Find the question under the request.</button>
+          <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><i>02</i>Machines draft. People decide.</button>
+          <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><i>03</i>Accessible is the default.</button>
+          <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><i>04</i>Ship, watch, refine. Repeat.</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <div class="demo demo--lens">
+            <p class="demo__label">The request</p>
+            <div class="lens" id="lens" tabindex="0" role="slider" aria-label="Lens position. Use arrow keys to move the lens." aria-valuemin="0" aria-valuemax="100" aria-valuenow="10">
+              <p class="lens__top">“Can we add a search bar to the dashboard?”</p>
+              <p class="lens__under" aria-hidden="true">People can't find what they used last week.</p>
+              <span class="lens__glass" aria-hidden="true"></span>
+            </div>
+            <p class="demo__hint">Drag the lens across the sentence ↔</p>
+          </div>
+          <div class="panel__copy">
+            <i>01</i>
+            <h3>Find the question under the request.</h3>
+            <p>Every request arrives dressed as a solution. Before I open Figma, I take the costume off. Sometimes the search bar is the answer. More often the answer is a smarter default.</p>
+            <p class="sr">In the example, the request is a search bar. The real problem: people can't find what they used last week.</p>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <div class="demo demo--scale">
+            <p class="scale__verdict" aria-live="polite">Automate it. You can undo it.</p>
+            <svg class="scale" viewBox="0 -28 320 203" aria-hidden="true">
+              <path d="M160 44 L142 152 H178 Z" class="scale__post"/><rect x="118" y="152" width="84" height="8" rx="4" class="scale__post"/>
+              <g class="scale__beam"><line x1="40" y1="44" x2="280" y2="44"/>
+                <g class="pan l"><path d="M40 44 L16 98 M40 44 L64 98"/><path class="bowl" d="M8 98 h64 a32 14 0 0 1 -64 0z"/><circle cx="40" cy="89" r="12" class="who ai"/><text x="40" y="93">AI</text></g>
+                <g class="pan r"><path d="M280 44 L256 98 M280 44 L304 98"/><path class="bowl" d="M248 98 h64 a32 14 0 0 1 -64 0z"/><circle cx="280" cy="89" r="12" class="who you"/><text x="280" y="93">You</text></g>
+              </g>
+              <circle cx="160" cy="44" r="5" class="scale__pin"/>
+            </svg>
+            <label class="range">
+              <span class="sr">How much is at stake</span>
+              <input type="range" min="0" max="4" value="0" step="1" id="stake" aria-valuetext="Renaming 200 Figma layers">
+            </label>
+            <div class="range__ends"><span>Little at stake</span><span>A lot at stake</span></div>
+            <p class="scale__task">Renaming 200 Figma layers</p>
+          </div>
+          <div class="panel__copy">
+            <i>02</i>
+            <h3>Machines draft. People decide.</h3>
+            <p>When a mistake is cheap and easy to undo, let automation carry the work. As the stakes rise, hand the controls back to the human, and always show what the machine did.</p>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <div class="demo demo--contrast">
+            <div class="cx" id="cx-preview"><span class="cx__btn">Get started</span><span class="cx__txt">Free for 14 days · No card needed</span></div>
+            <label class="range range--labelled"><span>Text lightness</span><input type="range" min="0" max="100" value="12" id="cx"></label>
+            <p class="cx__score" aria-live="polite"><b id="cx-ratio">—</b> <span id="cx-badge" class="pass">Passes AA</span></p>
+          </div>
+          <div class="panel__copy">
+            <i>03</i>
+            <h3>Accessible is the default, not a feature.</h3>
+            <p>Contrast, focus states, hit areas and screen-reader labels go in on day one, because retrofitting them on day ninety costs ten times more. Slide the text lighter and watch the maths change its mind.</p>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+          <div class="demo demo--versions">
+            <div class="ver" id="ver">
+              <div class="ver__card" data-v="0"><b>v1</b><span>Ship the smallest useful thing.</span></div>
+              <div class="ver__card" data-v="1"><b>v2</b><span>Users skip step 3. Delete step 3.</span></div>
+              <div class="ver__card" data-v="2"><b>v3</b><span>Fewer errors, fewer tickets, more smiles.</span></div>
+            </div>
+            <p class="sr" id="ver-live" aria-live="polite"></p>
+            <button class="btn btn--line btn--s mag" id="ver-next">Ship the next version →</button>
+          </div>
+          <div class="panel__copy">
+            <i>04</i>
+            <h3>Ship, watch, refine. Repeat.</h3>
+            <p>The real design review happens in the browser, with real people. I'd rather launch a sharp v1 and learn than polish a perfect v0 that nobody has touched.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about" style="padding-top:0">
-      <div class="wrap about">
-        <div class="about__photo-wrap reveal">
-          <div class="about__photo"><img src="assets/img/me.jpg" alt="Rakshith smiling, holding pink lotus flowers" loading="lazy"></div>
-          <div class="badge-ring" aria-hidden="true">
-            <svg viewBox="0 0 150 150"><defs><path id="ring" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text><textPath href="#ring">Open to relocation • Available worldwide •</textPath></text></svg>
-            <span class="globe">✈︎</span>
-          </div>
+    <!-- ============ PATH ============ -->
+    <section class="path" id="path" data-section="Path" aria-labelledby="path-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">04 — The route so far</p>
+          <h2 id="path-title">From posters to<br><em>product decisions.</em></h2>
+          <p class="sec-head__aside">A visual-communication grad who got curious about why people tap the wrong button, and never stopped asking.</p>
         </div>
-        <div>
-          <span class="eyebrow reveal">(05) About</span>
-          <h2 class="reveal" style="margin-top:1rem">Hey, I'm <em>Rakshith</em>.</h2>
-          <div class="about__bio reveal">
-            <p>I studied visual communication, started out making campaigns for brands like CaratLane, and fell for UX the first time I watched someone struggle with an interface I'd designed. Since then I've designed POS terminals, HR systems, delivery apps and government websites, often as the only designer in the room.</p>
-            <p>Today I lead website projects at <strong>Granicus</strong>, from client workshops to developer handoff, and freelance for <strong>Social Sage</strong> in Melbourne, building sites for Australian cafés and small businesses. I use AI tools every day to research and move faster, but the taste and the decisions stay mine.</p>
-            <p>Off-screen you'll find me behind a camera or a guitar.</p>
-          </div>
+        <ol class="route">
+          <li><details name="route"><summary><b>Granicus</b><span>Web Designer (UI/UX) · Remote</span><time>Aug 2025 – Present</time><i aria-hidden="true">+</i></summary><p>Websites for public-sector clients, end to end: requirement gathering, UX research, responsive design and developer handoff. Client workshops, accessibility-first layouts, and AI to speed up research and documentation.</p></details></li>
+          <li><details name="route"><summary><b>Social Sage</b><span>Freelance Web Designer · Melbourne (Remote)</span><time>Jun 2025 – Nov 2026</time><i aria-hidden="true">+</i></summary><p>Websites for Australian cafés, restaurants and local businesses on Wix Studio, Shopify and Squarespace, plus SEO and performance tuning.</p></details></li>
+          <li><details name="route"><summary><b>OneHubPOS</b><span>UI/UX Designer · Bengaluru</span><time>Feb 2024 – May 2025</time><i aria-hidden="true">+</i></summary><p>POS, merchant app and cloud B2B interfaces. Rebuilt the e-shop with modular, white-label components. Research, journey maps and usability tests.</p></details></li>
+          <li><details name="route"><summary><b>Sagous Software</b><span>UX Designer · Chennai</span><time>Jan 2023 – Feb 2024</time><i aria-hidden="true">+</i></summary><p>Sole designer in agile sprints. Redesigned an HRMS and a CMS app, from research to final UI on web and mobile.</p></details></li>
+          <li><details name="route"><summary><b>Fika Creatives</b><span>Graphic Designer · Chennai</span><time>Jul – Dec 2022</time><i aria-hidden="true">+</i></summary><p>Campaign, social and print design for CaratLane and Promed Hospital. Where I learnt that every pixel has a client.</p></details></li>
+        </ol>
 
-          <div class="timeline reveal">
-            <details class="tl" open>
-              <summary><span class="tl__role">Web Designer (UI/UX)<small>Granicus · Remote</small></span><span class="tl__date">2025 — Now</span><span class="tl__plus">+</span></summary>
-              <div class="tl__body"><ul><li>Own website projects end to end, from requirement gathering and UX research to responsive design and developer handoff.</li><li>Run client meetings and UX workshops; present concepts and iterate on feedback.</li><li>Design for usability and accessibility; use Copilot to speed up research and documentation.</li></ul></div>
-            </details>
-            <details class="tl">
-              <summary><span class="tl__role">Web Designer · Freelance<small>Social Sage · Melbourne, AU (Remote)</small></span><span class="tl__date">2025 — Now</span><span class="tl__plus">+</span></summary>
-              <div class="tl__body"><ul><li>Design, build and maintain websites for Australian cafés, restaurants and local businesses on Wix Studio, Shopify and Squarespace.</li><li>Handle SEO and site optimisation.</li></ul></div>
-            </details>
-            <details class="tl">
-              <summary><span class="tl__role">UI/UX Designer<small>OneHubPOS · Bengaluru</small></span><span class="tl__date">2024 — 2025</span><span class="tl__plus">+</span></summary>
-              <div class="tl__body"><ul><li>Designed POS, merchant app and cloud B2B interfaces.</li><li>Redesigned the e-shop with modular, white-label components.</li><li>Ran user research, journey mapping and usability tests.</li></ul></div>
-            </details>
-            <details class="tl">
-              <summary><span class="tl__role">UX Designer<small>Sagous Software · Chennai</small></span><span class="tl__date">2023 — 2024</span><span class="tl__plus">+</span></summary>
-              <div class="tl__body"><ul><li>Sole designer in agile sprints; redesigned an HRMS and a CMS app.</li><li>Wireframes, user flows, prototypes and usability testing.</li></ul></div>
-            </details>
-            <details class="tl">
-              <summary><span class="tl__role">Graphic Designer<small>Fika Creatives · Chennai</small></span><span class="tl__date">2022</span><span class="tl__plus">+</span></summary>
-              <div class="tl__body"><ul><li>Campaign, social and print design for CaratLane and Promed Hospital.</li></ul></div>
-            </details>
-            <details class="tl">
-              <summary><span class="tl__role">B.Sc Visual Communication<small>DG Vaishnav College · Chennai</small></span><span class="tl__date">2019 — 2022</span><span class="tl__plus">+</span></summary>
-              <div class="tl__body"><p>Plus UX training at UX Mint (2024) and Growth School (2022).</p></div>
-            </details>
+        <section class="edu" aria-labelledby="edu-title">
+          <div class="edu__head">
+            <p class="kicker">Education &amp; learning</p>
+            <h3 id="edu-title">Trained in <em>visual communication</em>, sharpened on UX.</h3>
           </div>
-
-          <div class="extras reveal">
-            <span class="chip">📷 Photography</span><span class="chip">🎸 Guitar</span><span class="chip">🗣 English · Tamil · Hindi · Telugu</span>
-          </div>
-        </div>
+          <ul class="edu__list" role="list">
+            <li class="edu__card edu__card--main">
+              <span class="edu__tag">Degree</span>
+              <h4>B.Sc Visual Communication</h4>
+              <p>DG Vaishnav College, Chennai</p>
+              <time>May 2019 – Jun 2022</time>
+            </li>
+            <li class="edu__card">
+              <span class="edu__tag">Course</span>
+              <h4>UX Course</h4>
+              <p>UX Mint, Chennai</p>
+              <time>Dec 2023 – Apr 2024</time>
+            </li>
+            <li class="edu__card">
+              <span class="edu__tag">Course</span>
+              <h4>UX Mastery Course</h4>
+              <p>Growth School</p>
+              <time>Jun 2022</time>
+            </li>
+          </ul>
+          <p class="edu__note">Speaks English, Tamil, Hindi and Telugu.</p>
+        </section>
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section id="contact" class="section" style="padding-top:0">
-      <div class="dark contact">
-        <span class="eyebrow">(06) Contact</span>
-        <h2>Let's build something people <em>love</em>.</h2>
-        <div class="mail">
-          <a href="mailto:pvenkat25012002@gmail.com">pvenkat25012002@gmail.com</a>
-          <button type="button" data-copy="pvenkat25012002@gmail.com">Copy</button>
-        </div>
-        <div class="socials">
-          <a href="https://www.linkedin.com/in/venkatarakshith-premanand-3719751ab/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://www.behance.net/venkatarakshith" target="_blank" rel="noopener">Behance ↗</a>
-          <a href="https://medium.com/@pvenkat25012002" target="_blank" rel="noopener">Medium ↗</a>
-          <a href="https://www.instagram.com/venkatarakshith/" target="_blank" rel="noopener">Instagram ↗</a>
-        </div>
-        <div class="contact__meta">
-          <span>📍 Chennai, India · <span data-clock>—</span></span>
-          <span><span class="dot" style="display:inline-block;margin-right:.4rem"></span>Open to relocation &amp; on-site roles</span>
+    <section class="contact" id="contact" data-section="Contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact__card" id="contact-card">
+          <div class="contact__spot" aria-hidden="true"></div>
+          <p class="kicker kicker--light">05 — Say hello</p>
+          <h2 id="contact-title">Got a messy problem<br>and a deadline? <em>Perfect.</em></h2>
+          <p class="contact__lede">Open to on-site product design roles anywhere in the world. Relocation doesn't scare me. Vague briefs do, a little, but I secretly enjoy those too.</p>
+          <div class="contact__actions">
+            <a class="btn btn--paper mag" href="mailto:pvenkat25012002@gmail.com">pvenkat25012002@gmail.com</a>
+            <button class="btn btn--glass mag" data-copy="pvenkat25012002@gmail.com">Copy email</button>
+          </div>
+          <div class="contact__meta">
+            <div><span>Now</span>Web Designer (UI/UX), Granicus</div>
+            <div><span>Local time</span><time id="clock">Chennai</time></div>
+            <div><span>Elsewhere</span><a href="https://www.linkedin.com/in/venkatarakshith-premanand-3719751ab/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.behance.net/venkatarakshith" target="_blank" rel="noopener">Behance</a> · <a href="https://medium.com/@pvenkat25012002" target="_blank" rel="noopener">Medium</a> · <a href="https://www.instagram.com/venkatarakshith/" target="_blank" rel="noopener">Instagram</a></div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer__big" aria-hidden="true">Rakshith</div>
-      <div class="footer__in">
-        <span>© <span data-year></span> Venkatarakshith Premanand. Designed &amp; hand-coded.</span>
-        <a href="#main">Back to top ↑</a>
-      </div>
+  <footer class="foot" id="foot">
+    <p class="foot__name" aria-hidden="true"><span>R</span><span>a</span><span>k</span><span>s</span><span>h</span><span>i</span><span>t</span><span>h</span><em>.</em></p>
+    <div class="wrap foot__row">
+      <span>© <span id="year">2026</span> Venkatarakshith Premanand</span>
+      <span>Researched by a human. Sped up by AI. Built by hand.</span>
+      <a href="#main">Back to top ↑</a>
     </div>
   </footer>
 
+  <!-- ============ STORY MODAL ============ -->
+  <div class="story" id="story" role="dialog" aria-modal="true" aria-labelledby="story-h" hidden>
+    <div class="story__scrim" data-close></div>
+    <div class="story__card">
+      <div class="story__left">
+        <div class="story__bars" aria-hidden="true"></div>
+        <p class="story__brand"></p>
+        <div class="story__shot"><img alt=""></div>
+        <p class="story__big" aria-hidden="true"></p>
+        <p class="story__step"></p>
+      </div>
+      <div class="story__right">
+        <button class="story__x" data-close aria-label="Close story">×</button>
+        <p class="story__kicker"></p>
+        <p class="story__label"></p>
+        <h2 class="story__h" id="story-h"></h2>
+        <p class="story__p"></p>
+        <div class="story__nav">
+          <a class="story__full btn btn--ink btn--s" href="#">Read the full case →</a>
+          <div class="story__arrows">
+            <button class="story__prev" aria-label="Previous step">←</button>
+            <span class="story__count" aria-live="polite"></span>
+            <button class="story__next" aria-label="Next step">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ END CARD ============ -->
+  <div class="endcard" id="endcard" role="dialog" aria-labelledby="end-h" hidden>
+    <div class="endcard__head"><span class="pip pip--s" aria-hidden="true"><i></i><i></i></span><span>The end</span><button class="endcard__x" aria-label="Close">×</button></div>
+    <p class="endcard__kicker">That's a wrap</p>
+    <p class="endcard__h" id="end-h"></p>
+    <p class="endcard__q">One question before you go: did anything here make you smile?</p>
+    <div class="endcard__btns">
+      <a class="chipbtn chipbtn--paper" href="mailto:pvenkat25012002@gmail.com">Email Rakshith</a>
+      <button class="chipbtn chipbtn--blue" data-secret>Tell me a design secret</button>
+      <button class="chipbtn" data-bye>That's all, bye</button>
+    </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__tag">Open</span></div>
   <div class="toast" role="status" aria-live="polite"></div>
-  <script src="assets/js/main.js" defer></script>
+
+  <script src="assets/js/home.js?v=26" defer></script>
 </body>
 </html>
