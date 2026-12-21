@@ -6,12 +6,13 @@
   <title>Delivery driver app — Case study · Venkatarakshith</title>
   <meta name="description" content="Designing a delivery driver app for Mylapore Express with clear order details, photo proof of delivery and automatic next-order routing.">
   <meta property="og:image" content="../assets/img/delivery-1.jpg">
-  <meta name="theme-color" content="#fffcf0">
+  <meta name="theme-color" content="#f4f1ea">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=4">
+  <link rel="stylesheet" href="../assets/css/style.css?v=6">
+  <link rel="stylesheet" href="../assets/css/pip.css?v=45">
   <script>try{var s=JSON.parse(localStorage.getItem("rk-a11y")||"{}");var d=document.documentElement;if(s.motion===false)d.dataset.motion="off";if(s.text)d.dataset.text=s.text;if(s.contrast)d.dataset.contrast="high";}catch(e){}</script>
 </head>
 <body>
@@ -25,7 +26,7 @@
         <li><a href="../#path">Path</a></li>
         <li><a href="../#contact">Contact</a></li>
       </ul>
-      <a class="btn btn--lilac nav__cta" href="../#contact">Let's talk <span class="arrow">→</span></a>
+      <a class="btn btn--lilac nav__cta" href="../#contact">Let’s talk <span class="arrow">→</span></a>
       <button class="nav__toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -34,7 +35,7 @@
     <section class="cs-hero">
       <div class="wrap">
         <a class="back" href="../#work">← All work</a>
-        <span class="eyebrow reveal">Case study 05 · Mylapore Express</span>
+        <span class="eyebrow reveal">Case study 04 · Mylapore Express</span>
         <h1 class="reveal">The last mile, without the <em>guesswork</em></h1>
         <p class="lead reveal">A driver app that turns vague orders into clear instructions, records proof of delivery and moves drivers straight to their next stop.</p>
         <dl class="cs-facts reveal">
@@ -52,7 +53,7 @@
       <nav class="toc" aria-label="On this page">
         <ol>
           <li><a href="#overview">Overview</a></li>
-          <li><a href="#persona">Who it's for</a></li>
+          <li><a href="#persona">Who it’s for</a></li>
           <li><a href="#process">Process</a></li>
           <li><a href="#outcome">Outcome</a></li>
           <li><a href="#learnings">Learnings</a></li>
@@ -63,13 +64,13 @@
       <article>
         <section class="cs-section reveal" id="overview">
           <span class="eyebrow">Overview</span>
-          <h2>“Leave it at the door, <em>don't call</em>”</h2>
+          <h2>“Leave it at the door, <em>don’t call</em>”</h2>
           <p>For a delivery business, the driver app is where promises get kept or broken. Drivers were losing time to unclear order details, shaky navigation and awkward customer contact. Every wasted minute meant fewer deliveries and lower earnings.</p>
-          <blockquote class="pull">A note like “little spice, leave it on the doorstep, don't call” is a requirement. It has to be impossible to miss.</blockquote>
+          <blockquote class="pull">A note like “little spice, leave it on the doorstep, don’t call” is a requirement. It has to be impossible to miss.</blockquote>
         </section>
 
         <section class="cs-section reveal" id="persona">
-          <span class="eyebrow">Who it's for</span>
+          <span class="eyebrow">Who it’s for</span>
           <h2>Speed is <em>income</em></h2>
           <div class="persona">
             <div class="persona__av" aria-hidden="true">D</div>
@@ -92,7 +93,7 @@
             <div class="step"><div><h3>Research</h3><ul><li>Interviewed drivers about their daily routines and challenges.</li><li>Observed drivers on real deliveries to find friction.</li><li>Analysed app usage data for drop-offs and delays.</li></ul></div></div>
             <div class="step"><div><h3>Insights</h3><ul><li>Drivers care about three things: efficiency, earnings and no hassle.</li><li>Ambiguous details, glitches and difficult handovers are the main pain points.</li></ul></div></div>
             <div class="step"><div><h3>Design</h3><ul><li>A day view of numbered stops with a “scan for route” and map toggle.</li><li>Order details that put delivery instructions and contact first.</li><li>Photo and note proof of delivery.</li><li>Automatic redirect to the next order once a delivery is confirmed.</li></ul></div></div>
-            <div class="step"><div><h3>Test &amp; iterate</h3><ul><li>Usability tests with drivers, iterated on their feedback.</li><li>Monitored post-launch feedback for further improvements.</li></ul></div></div>
+            <div class="step"><div><h3>Test &amp; iterate</h3><ul><li>Ran usability tests with drivers and iterated on their feedback.</li><li>Monitored post-launch feedback for further improvements.</li></ul></div></div>
           </div>
         </section>
 
@@ -108,7 +109,7 @@
 
         <section class="cs-section reveal" id="learnings">
           <span class="eyebrow">Learnings</span>
-          <h2>What I'd tell <em>past me</em></h2>
+          <h2>What I’d tell <em>past me</em></h2>
           <div class="learn">
             <div><h3>Details are the product</h3><p>Order information is the core of the experience, not a side panel.</p></div>
             <div><h3>Proof builds trust</h3><p>Photo and note proof brought transparency for drivers, customers and the business.</p></div>
@@ -120,13 +121,14 @@
 
     <div class="wrap">
       <a class="next" href="ledger.html" style="--tone:#cfdccf" data-cursor="Next case study →">
-        <span class="eyebrow">Back to the start</span>
+        <span class="eyebrow">Next case study</span>
         <strong>Splitting bills without the <em>awkward</em> conversation →</strong>
       </a>
     </div>
   </main>
 
   <footer class="footer"><div class="wrap"><div class="footer__in"><span>© <span data-year></span> Venkatarakshith Premanand</span><a href="mailto:pvenkat25012002@gmail.com">pvenkat25012002@gmail.com</a></div></div></footer>
-  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/main.js?v=6" defer></script>
+  <script src="../assets/js/pip.js?v=45" defer></script>
 </body>
 </html>

@@ -6,12 +6,13 @@
   <title>Civic Pay — Case study · Venkatarakshith</title>
   <meta name="description" content="Civic Pay: a self-initiated, accessibility-first redesign of a city &quot;pay a parking ticket&quot; flow, from 9 steps to 4 screens, designed to WCAG 2.2 AA.">
   <meta property="og:image" content="../assets/img/civic/01-cover.jpg">
-  <meta name="theme-color" content="#fffcf0">
+  <meta name="theme-color" content="#f4f1ea">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=4">
+  <link rel="stylesheet" href="../assets/css/style.css?v=6">
+  <link rel="stylesheet" href="../assets/css/pip.css?v=45">
   <script>try{var s=JSON.parse(localStorage.getItem("rk-a11y")||"{}");var d=document.documentElement;if(s.motion===false)d.dataset.motion="off";if(s.text)d.dataset.text=s.text;if(s.contrast)d.dataset.contrast="high";}catch(e){}</script>
 </head>
 <body>
@@ -25,7 +26,7 @@
         <li><a href="../#path">Path</a></li>
         <li><a href="../#contact">Contact</a></li>
       </ul>
-      <a class="btn btn--lilac nav__cta" href="../#contact">Let's talk <span class="arrow">→</span></a>
+      <a class="btn btn--lilac nav__cta" href="../#contact">Let’s talk <span class="arrow">→</span></a>
       <button class="nav__toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -36,10 +37,10 @@
       <a class="back" href="../#work">← All work</a>
       <span class="eyebrow reveal">Case study 08 · Civic Pay · Self-initiated</span>
       <h1 class="reveal">Paying a parking ticket, minus the <em>obstacle course</em></h1>
-      <p class="lead reveal">An accessibility-first redesign of a typical city payment flow, for older adults, screen-reader users and people paying on their phone at 3am.</p>
+      <p class="lead reveal">An accessibility-first redesign of a typical city payment flow, for older adults, screen-reader users and people paying on their phone at 3 am.</p>
       <dl class="cs-facts reveal">
-        <div><dt>Role</dt><dd>Solo UX designer</dd></div>
-        <div><dt>Type</dt><dd>Redesign · accessibility</dd></div>
+        <div><dt>Role</dt><dd>Solo UX Designer</dd></div>
+        <div><dt>Type</dt><dd>Redesign · Accessibility</dd></div>
         <div><dt>Timeline</dt><dd>3 weeks</dd></div>
         <div><dt>Standard</dt><dd>WCAG 2.2 AA</dd></div>
       </dl>
@@ -66,7 +67,7 @@
         <span class="eyebrow">Overview</span>
         <h2>The audit <em>is</em> the research</h2>
         <p>Paying a parking fine is one of the most common things people do with their city online, and one of the most frustrating. Portals hide the ticket format, add CAPTCHAs, surprise people with fees at the last step, time out mid-payment and hand over PDFs as receipts.</p>
-        <p>The result is late fees, duplicate payments and calls to an already busy city office. The setting, Port Avalon, is fictional, and the &quot;before&quot; screen is a composite of common patterns, not any real city’s site.</p>
+        <p>The result is late fees, duplicate payments and calls to an already busy city office. The setting, Port Avalon, is fictional, and the “before” screen is a composite of common patterns, not any real city’s site.</p>
         <blockquote class="pull">“At that point, I thought everything was fine.” (a driver charged late fees after paying early, 10News)</blockquote>
       </section>
 
@@ -93,7 +94,7 @@
           <div class="step"><div><h3>Find your ticket</h3><p>By plate and ZIP, or by ticket number with a picture of where it is on the ticket.</p></div></div>
           <div class="step"><div><h3>Check your ticket</h3><p>Details plus the full total, fee included, and the due date and penalty.</p></div></div>
           <div class="step"><div><h3>Pay</h3><p>Apple Pay, Google Pay or card, on the city’s own site, with no redirect.</p></div></div>
-          <div class="step"><div><h3>Confirmation</h3><p>A reference number, an SMS receipt, and &quot;what happens next: nothing.&quot;</p></div></div>
+          <div class="step"><div><h3>Confirmation</h3><p>A reference number, an SMS receipt, and “what happens next: nothing.”</p></div></div>
         </div>
       </section>
 
@@ -126,7 +127,7 @@
 
       <section class="cs-section reveal" id="learnings">
         <span class="eyebrow">Learnings</span>
-        <h2>What I'd tell <em>past me</em></h2>
+        <h2>What I’d tell <em>past me</em></h2>
         <div class="learn">
           <div><h3>Accessibility is content design</h3><p>Explaining where the number is helped more than any visual change.</p></div>
           <div><h3>Removing beats adding</h3><p>No CAPTCHA, no redirect, no PDF: each removal fixed several problems.</p></div>
@@ -145,6 +146,7 @@
   </main>
 
   <footer class="footer"><div class="wrap"><div class="footer__in"><span>© <span data-year></span> Venkatarakshith Premanand</span><a href="mailto:pvenkat25012002@gmail.com">pvenkat25012002@gmail.com</a></div></div></footer>
-  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/main.js?v=6" defer></script>
+  <script src="../assets/js/pip.js?v=45" defer></script>
 </body>
 </html>
