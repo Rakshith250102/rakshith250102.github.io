@@ -12,13 +12,13 @@
   --ink-2: #3b382e;
   --ink-soft: #6b6656;
   --line: rgba(23, 21, 15, 0.12);
-  --forest: #0f3d33;
-  --forest-2: #164f43;
-  --lilac: #e9dbff;
-  --lilac-ink: #5b3fa6;
-  --coral: #ff5a36;
-  --sun: #ffc857;
-  --mint: #b9f0d6;
+  --forest: #2944ff;
+  --forest-2: #1b2fcc;
+  --lilac: #dfe4ff;
+  --lilac-ink: #1b2fcc;
+  --coral: #2944ff;
+  --sun: #ffe14a;
+  --mint: #dfe4ff;
 
   /* Type */
   --serif: "Instrument Serif", "Times New Roman", serif;
@@ -130,7 +130,7 @@ p { margin: 0 0 1em; }
   width: min(100% - 2 * var(--gutter), var(--wrap));
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: .55rem .55rem .55rem 1.1rem;
-  background: rgba(255, 252, 240, .78);
+  background: rgba(255, 253, 248, .9);
   backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
   border: 1px solid var(--line);
   border-radius: 999px;
