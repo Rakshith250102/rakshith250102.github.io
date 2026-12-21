@@ -7,14 +7,11 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer: fine)").matches;
 
-  /* ---------- Nav: shadow on scroll, hide on scroll down ---------- */
+  /* ---------- Nav: stays put, gains a shadow on scroll ---------- */
   const nav = $(".nav");
-  let lastY = scrollY;
   addEventListener("scroll", () => {
     const y = scrollY;
     nav?.classList.toggle("is-scrolled", y > 20);
-    if (!nav?.classList.contains("is-open")) nav?.classList.toggle("is-hidden", y > lastY && y > 400);
-    lastY = y;
   }, { passive: true });
 
   const toggle = $(".nav__toggle");
@@ -32,7 +29,7 @@
     const c = document.createElement("div");
     c.className = "cursor";
     c.setAttribute("aria-hidden", "true");
-    c.innerHTML = '<svg width="18" height="20" viewBox="0 0 18 20"><path d="M1 1l15 7.2-6.6 1.9L6.4 17z" fill="#ff6a3d" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="cursor__label">You</span>';
+    c.innerHTML = '<svg width="18" height="20" viewBox="0 0 18 20"><path d="M1 1l15 7.2-6.6 1.9L6.4 17z" fill="#2944ff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="cursor__label">You</span>';
     document.body.appendChild(c);
     doc.classList.add("has-cursor");
     const label = $(".cursor__label", c);

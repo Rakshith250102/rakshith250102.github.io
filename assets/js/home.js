@@ -85,34 +85,15 @@
   $$('[data-section]').forEach(s => secObs.observe(s));
 
   const prog = $('.now__ring .prog');
-  let lastY = scrollY;
+  // the header holds still; only the thin progress line moves as you read
+  const bar = $('.hdr__bar');
   const onScroll = () => {
-    const y = scrollY;
-    hdr.classList.toggle('scrolled', y > 40);
-    // tuck away while reading down, come back the moment you scroll up
-    const away = y > 600 && y > lastY + 4 && !hdr.classList.contains('open') && a11yPanel.hidden && !hdr.contains(document.activeElement);
-    if (away) hdr.classList.add('away'); else if (y < lastY - 4 || y < 600) hdr.classList.remove('away');
-    lastY = y;
-    const max = root.scrollHeight - innerHeight;
-    prog.style.strokeDashoffset = String(50.3 * (1 - Math.min(1, y / Math.max(1, max))));
-    setTimeout(moveBlob, 460);
+    const k = Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight));
+    hdr.classList.toggle('scrolled', scrollY > 40);
+    prog.style.strokeDashoffset = String(50.3 * (1 - k));
+    bar.style.transform = `scaleX(${k})`;
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  hdr.addEventListener('focusin', () => hdr.classList.remove('away'));
-
-  /* Pip's eyes follow the pointer, and blink now and then */
-  const pips = $$('.pip');
-  if (finePointer) addEventListener('pointermove', (e) => {
-    pips.forEach(p => {
-      const r = p.getBoundingClientRect(); if (!r.width) return;
-      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      const d = Math.hypot(dx, dy) || 1;
-      p.style.setProperty('--ex', (dx / d * 2).toFixed(2) + 'px');
-      p.style.setProperty('--ey', (dy / d * 2).toFixed(2) + 'px');
-    });
-  }, { passive: true });
-  const blink = () => { if (motionOK()) { pips.forEach(p => p.classList.add('blink')); setTimeout(() => pips.forEach(p => p.classList.remove('blink')), 140); } setTimeout(blink, 2600 + Math.random() * 3000); };
-  setTimeout(blink, 2000);
 
   /* ---------- hero: the selected word keeps changing, the box resizes to fit ---------- */
   const sel = $('.sel'), selDim = $('.sel__dim');
@@ -131,9 +112,9 @@
 
   /* prompt bar: a brief comes in, the human decides */
   const prompts = [
-    { q: 'Make onboarding feel less like paperwork', out: ['12 layouts', 'kept 1', 'tested with 5 users', '✓ 7 steps → 3'] },
-    { q: 'Write an empty state that doesn\u2019t feel empty', out: ['20 variants', 'deleted 19', '✓ shipped the human one'] },
-    { q: 'Make sense of 38 interview notes', out: ['6 themes', 'challenged 2', '✓ the real problem: theme 4'] },
+    { q: 'Make onboarding feel less like paperwork', out: ['12 layouts', 'Kept 1', 'Tested with 5 users', '✓ 7 steps → 3'] },
+    { q: 'Write an empty state that doesn\u2019t feel empty', out: ['20 variants', 'Deleted 19', '✓ Shipped the human one'] },
+    { q: 'Make sense of 38 interview notes', out: ['6 themes', 'Challenged 2', '✓ The real problem: theme 4'] },
   ];
   const pText = $('.prompt__text'), pOut = $('.prompt__out');
   let pi = 0;
@@ -246,7 +227,7 @@
   /* ---------- case data (used by the deck and the story modal) ---------- */
   const cases = {
     pos: { brand: 'OneHubPOS', kicker: 'OneHubPOS · White-label POS · 2024–25', href: 'work/pos.html', img: 'assets/img/pos-1.jpg', alt: 'POS checkout screens', steps: [
-      ['The brief', 'A POS that works for a café and a clothing store, under anyone\u2019s logo.', 'OneHubPOS sells point-of-sale systems to retailers and restaurants, and partners resell it under their own brand. The old interface slowed staff at the counter, let stock drift out of sync, and was painful to re-brand.'],
+      ['The brief', 'A POS that works for a café and a clothing store, under anyone\u2019s logo.', 'OneHubPOS sells point-of-sale systems to retailers and restaurants, and partners resell it under their own brand. The old interface slowed staff at the counter, let stock drift out of sync, and was painful to rebrand.'],
       ['What was underneath', 'Every extra tap is a longer queue.', 'Watching real cashiers made it obvious: checkout speed is everything, stock has to update itself, and white-label isn\u2019t a nice-to-have. Partners won\u2019t sell a POS that doesn\u2019t carry their brand.'],
       ['What I did', 'One modular system, two modes, any brand.', 'A component system that flexes between retail and restaurant. Category navigation, quick actions and split payments on a single screen. Themeable tokens, so a partner\u2019s brand applies itself.'],
       ['What changed', '30% faster checkouts in usability testing.', 'Tested with retail and restaurant staff on real devices, then tuned hit areas, button placement and feedback. New staff picked it up faster thanks to consistent patterns.'],
@@ -288,16 +269,16 @@
       ['My role', 'Solo UX researcher.', 'Research questions, source selection, synthesis and the framework, with weaker evidence clearly labelled as weaker.'],
     ] },
     clinic: { brand: 'Clinic Copilot', kicker: 'AI & conversational UX · Self-initiated concept · 4 weeks', href: 'work/clinic.html', img: 'assets/img/clinic/08-hifi-patient.jpg', alt: 'Patient booking screens, including the red-flag screen', steps: [
-      ['The brief', 'Take the 8am phone queue off a small clinic.', 'Patients queue on the phone to book, and receptionists who aren\u2019t clinically trained end up judging urgency under pressure.'],
+      ['The brief', 'Take the 8 am phone queue off a small clinic.', 'Patients queue on the phone to book, and receptionists who aren\u2019t clinically trained end up judging urgency under pressure.'],
       ['What was underneath', 'Chatbots can sound confident and still be wrong.', 'Only half of patients find it easy to reach their practice by phone, many older patients refuse online-only access, and an AI health tool under-triaged half of emergencies in one study.'],
       ['What I did', 'Decided where the AI must not decide.', 'A rule-based red-flag layer above the AI, confidence tiers that hand over to a person, \u201CPerson\u201D pinned on every screen, voice parity for the phone line, and a reception console that shows context.'],
       ['What changed', 'Handoff became the product, not an error.', 'The receptionist sees the transcript, the reason and the promise the AI made, with slots held until a human confirms. Next: clinician sign-off and tests with patients and staff.'],
       ['My role', 'Solo product designer.', 'Desk research, risk review, conversation rules and flows, patient screens, the staff console, and voice and accessibility guidelines.'],
     ] },
     civic: { brand: 'Civic Pay', kicker: 'Redesign & accessibility · Self-initiated concept · 3 weeks', href: 'work/civic.html', img: 'assets/img/civic/07-hifi-screens.jpg', alt: 'Four redesigned screens: find, check, pay, confirm', steps: [
-      ['The brief', 'Paying a fine shouldn\u2019t need perfect eyesight, a laptop, or luck.', 'A typical city \u201Cpay a parking ticket\u201D flow, redesigned for older adults, screen-reader users and people paying on their phone at 3am.'],
+      ['The brief', 'Paying a fine shouldn\u2019t need perfect eyesight, a laptop, or luck.', 'A typical city \u201Cpay a parking ticket\u201D flow, redesigned for older adults, screen-reader users and people paying on their phone at 3 am.'],
       ['What was underneath', 'Every step had a trap.', 'A WCAG 2.2 and heuristic audit found a CAPTCHA, placeholder-only labels, a hidden fee, a vendor redirect, timeouts and PDF-only receipts.'],
-      ['What I did', 'Nine steps down to four screens.', 'Find your ticket, check it with the full total upfront, pay without leaving the site, and get an SMS receipt. One question per page, 44px targets, clear errors.'],
+      ['What I did', 'Nine steps down to four screens.', 'Find your ticket, check it with the full total up front, pay without leaving the site, and get an SMS receipt. One question per page, 44px targets, clear errors.'],
       ['What changed', 'Removing things beat adding them.', 'No CAPTCHA, no redirect, no surprise fees, a calmer default for everyone. Next: moderated sessions with screen-reader users and adults over 65.'],
       ['My role', 'Solo UX designer.', 'Audit, proto-personas, task flows, wireframes, hi-fi screens and an annotated accessibility spec for developers.'],
     ] },
@@ -460,7 +441,7 @@
     ['Writing 20 microcopy variants', 'Let the machine draft. You pick.'],
     ['Summarising user interviews', 'Machine suggests. You check the quotes.'],
     ['Changing a sign-up flow', 'Machine advises. People test it.'],
-    ['Deleting a customer\'s account', 'The human decides. Full stop.'],
+    ['Deleting a customer’s account', 'The human decides. Full stop.'],
   ];
   const stake = $('#stake'), beam = $('.scale__beam'), panL = $('.pan.l'), panR = $('.pan.r');
   const setStake = () => {
@@ -519,32 +500,6 @@
   const rvObs = new IntersectionObserver((ents) => ents.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rvObs.unobserve(en.target); } }), { rootMargin: '0px 0px -10% 0px' });
   rv.forEach(el => rvObs.observe(el));
 
-  /* ---------- end card ---------- */
-  const t0 = Date.now(), end = $('#endcard'), endH = $('#end-h');
-  const secrets = [
-    'Defaults are decisions. Most people never change a default, so whoever picks it is quietly designing for millions.',
-    'If you need a tooltip to explain a button, the button is the problem.',
-    'Users don\u2019t read, they hunt. Design the trail, not the paragraph.',
-    'An error message is a conversation with someone who is already annoyed. Be kind, be specific, offer a way out.',
-    'The fastest interface is the one that doesn\u2019t need to exist. Delete before you design.',
-  ];
-  let sec = 0;
-  const showEnd = () => {
-    if (sessionStorage.getItem('rk-end')) return;
-    sessionStorage.setItem('rk-end', '1');
-    const s = Math.round((Date.now() - t0) / 1000), m = Math.floor(s / 60), r = s % 60;
-    const spent = m ? `${m} minute${m > 1 ? 's' : ''} and ${r} seconds` : `${r} seconds`;
-    endH.textContent = `You spent ${spent} here. I counted, because tracking behaviour is literally my job.`;
-    end.hidden = false;
-  };
-  const footObs = new IntersectionObserver((ents) => { if (ents[0].isIntersecting && Date.now() - t0 > 8000) showEnd(); }, { threshold: .4 });
-  footObs.observe($('#foot'));
-  const hideEnd = () => { end.hidden = true; };
-  $('.endcard__x').addEventListener('click', hideEnd);
-  $('[data-bye]').addEventListener('click', () => { hideEnd(); say('Bye! Come back with a hard problem.'); });
-  $('[data-secret]').addEventListener('click', (e) => { $('.endcard__kicker').textContent = 'A design secret'; endH.textContent = secrets[sec++ % secrets.length]; e.currentTarget.textContent = 'Another one'; });
-  end.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideEnd(); });
-
   /* ---------- cursor (fine pointers only) ---------- */
   if (finePointer) {
     const cur = $('.cursor'); let cxp = 0, cyp = 0, x = 0, y = 0;
@@ -593,4 +548,57 @@
       animate(d, opening);
     });
   });
+})();
+
+/* toolkit keyboard: hover, tap or arrow to a key and the screen explains it */
+(() => {
+  const kb = document.getElementById('kb');
+  if (!kb) return;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
+  const screen = kb.querySelector('.kb__screen');
+  const [cat, name, note] = screen.children;
+  const rows = [...kb.querySelectorAll('.kb__row')];
+  const mods = [...kb.querySelectorAll('.key--mod')];
+  const keys = [...kb.querySelectorAll('.key:not(.key--mod)')];
+
+  const show = (c, n, t) => {
+    if (name.textContent === n) return;
+    cat.textContent = c; name.textContent = n; note.textContent = t;
+    screen.classList.remove('tick'); void screen.offsetWidth; screen.classList.add('tick');
+  };
+  const press = (k) => {
+    keys.forEach(o => { o.classList.toggle('on', o === k); o.tabIndex = o === k ? 0 : -1; });
+    show(k.dataset.cat || k.closest('.kb__row').querySelector('.key--mod').textContent, k.textContent, k.dataset.note);
+  };
+  const light = (m) => {
+    const on = m && m.getAttribute('aria-pressed') !== 'true';
+    mods.forEach(o => o.setAttribute('aria-pressed', String(on && o === m)));
+    kb.classList.toggle('lit', !!on);
+    rows.forEach(r => r.classList.toggle('lit', !!on && r.contains(m)));
+    if (!on) return;
+    keys.forEach(o => o.classList.remove('on'));
+    show(m.textContent, `${m.parentElement.querySelectorAll('.key').length - 1} tools`, m.dataset.note);
+  };
+
+  keys.forEach((k, i) => {
+    k.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') press(k); });
+    k.addEventListener('focus', () => press(k));
+    k.addEventListener('click', () => press(k));
+    k.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      const to = step ? (i + step + keys.length) % keys.length : e.key === 'Home' ? 0 : e.key === 'End' ? keys.length - 1 : null;
+      if (to === null) return;
+      e.preventDefault(); keys[to].focus(); press(keys[to]);
+    });
+  });
+  mods.forEach(m => m.addEventListener('click', () => light(m)));
+
+  // a quick ripple across the keys the first time the board comes into view
+  const io = new IntersectionObserver((ents) => {
+    if (!ents[0].isIntersecting) return;
+    io.disconnect();
+    if (calm()) return;
+    keys.forEach((k, i) => setTimeout(() => { k.classList.add('wave'); setTimeout(() => k.classList.remove('wave'), 160); }, i * 28));
+  }, { threshold: .3 });
+  io.observe(kb);
 })();
