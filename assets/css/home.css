@@ -692,3 +692,6 @@ html[data-contrast="high"] .kb.lit .key{opacity:1!important}
   [data-text="xl"] .route summary>*{min-width:0;white-space:normal}
 }
 @media (max-width:360px){[data-text="xl"] .contact h2{font-size:1.75rem}}
+
+/* phones and tablets: a solid header, because live blur is redrawn on every scrolled frame */
+@media (max-width:900px),(hover:none){.hdr,.hdr__nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}}
