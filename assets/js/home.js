@@ -84,15 +84,18 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('[data-section]').forEach(s => secObs.observe(s));
 
-  const prog = $('.now__ring .prog');
   // the header holds still; only the thin progress line moves as you read
   const bar = $('.hdr__bar');
-  const onScroll = () => {
-    const k = Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight));
-    hdr.classList.toggle('scrolled', scrollY > 40);
-    prog.style.strokeDashoffset = String(50.3 * (1 - k));
-    bar.style.transform = `scaleX(${k})`;
+  let maxScroll = 1, queued = false, isScrolled = null;
+  const drawScroll = () => {
+    queued = false;
+    const y = scrollY, on = y > 40;
+    if (on !== isScrolled) hdr.classList.toggle('scrolled', isScrolled = on);
+    bar.style.transform = `scaleX(${Math.min(1, y / maxScroll).toFixed(4)})`;
   };
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(drawScroll); } };
+  // the page height is only read when it changes, never while scrolling
+  new ResizeObserver(() => { maxScroll = Math.max(1, root.scrollHeight - innerHeight); onScroll(); }).observe(document.body);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* ---------- hero: the selected word keeps changing, the box resizes to fit ---------- */
@@ -102,9 +105,12 @@
   function fitSel() { const r = sel.getBoundingClientRect(); selDim.textContent = `${Math.round(r.width)} × ${Math.round(r.height)}`; }
   document.fonts?.ready.then(fitSel); addEventListener('resize', fitSel); fitSel();
   const words = ['products', 'apps', 'websites', 'dashboards', 'systems'];
+  // the hero only plays while it is on screen
+  let heroOn = true;
+  new IntersectionObserver((ents) => { heroOn = ents[ents.length - 1].isIntersecting; }).observe($('.hero'));
   let wi = 0;
   setInterval(async () => {
-    if (!motionOK() || document.hidden) return;
+    if (!motionOK() || document.hidden || !heroOn) return;
     word.classList.add('out'); await wait(350);
     word.textContent = words[++wi % words.length]; fitSel();
     word.classList.remove('out');
@@ -119,7 +125,28 @@
   const pText = $('.prompt__text'), pOut = $('.prompt__out');
   let pi = 0;
   const chip = (o) => { const s = document.createElement('span'); s.textContent = o; if (o.startsWith('✓')) s.className = 'ok'; pOut.append(s); };
+
+  // hold room for the longest word and the longest prompt, so the hero never pushes the page up and down
+  const title = $('.hero__title'), promptBox = $('.prompt');
+  let roomFor = 0;
+  const holdRoom = () => {
+    if (innerWidth === roomFor) return;
+    roomFor = innerWidth;
+    const wasWord = word.textContent, wasText = pText.textContent, wasOut = [...pOut.childNodes];
+    title.style.minHeight = promptBox.style.minHeight = '';
+    let th = 0, ph = 0;
+    for (const w of words) { word.textContent = w; th = Math.max(th, title.offsetHeight); }
+    for (const p of prompts) { pText.textContent = p.q; pOut.replaceChildren(); p.out.forEach(chip); ph = Math.max(ph, promptBox.offsetHeight); }
+    word.textContent = wasWord; pText.textContent = wasText; pOut.replaceChildren(...wasOut);
+    title.style.minHeight = th + 'px'; promptBox.style.minHeight = ph + 'px';
+  };
+  const holdAgain = () => { roomFor = 0; holdRoom(); };
+  holdRoom(); addEventListener('resize', holdRoom);
+  document.fonts?.ready.then(holdAgain);
+  $$('.seg button').forEach(b => b.addEventListener('click', () => requestAnimationFrame(holdAgain)));
+
   async function runPrompt() {
+    while (!heroOn || document.hidden) await wait(400);
     const p = prompts[pi++ % prompts.length];
     pOut.innerHTML = '';
     if (!motionOK()) { pText.textContent = p.q; p.out.forEach(chip); await wait(6000); return runPrompt(); }
@@ -403,6 +430,19 @@
     all.forEach((t, j) => t.classList.toggle('done', j < i));
     if (stepsEl.scrollWidth > stepsEl.clientWidth + 2) stepsEl.scrollTo({ left: all[i].offsetLeft - all[0].offsetLeft, behavior: motionOK() ? 'smooth' : 'auto' });
   });
+  // every step takes the height of the tallest one, so auto-play never moves the page under your thumb
+  let evenW = 0;
+  const evenSteps = () => {
+    if (innerWidth === evenW) return; evenW = innerWidth;
+    const ps = steps.tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+    const was = ps.map(p => p.hidden);
+    ps.forEach(p => { p.style.minHeight = ''; p.hidden = false; });
+    const h = Math.max(...ps.map(p => p.offsetHeight));
+    ps.forEach((p, i) => { p.hidden = was[i]; p.style.minHeight = h + 'px'; });
+  };
+  evenSteps(); addEventListener('resize', evenSteps);
+  document.fonts?.ready.then(() => { evenW = 0; evenSteps(); });
+  $$('[data-text]').forEach(b => b.addEventListener('click', () => { evenW = 0; requestAnimationFrame(evenSteps); }));
   const stopPlay = () => stepsEl.classList.remove('playing');
   if (motionOK()) stepsEl.classList.add('playing', 'paused');
   stepsEl.addEventListener('pointerdown', stopPlay);

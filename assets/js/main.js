@@ -9,9 +9,10 @@
 
   /* ---------- Nav: stays put, gains a shadow on scroll ---------- */
   const nav = $(".nav");
+  let wasDown = false;
   addEventListener("scroll", () => {
     const y = scrollY;
-    nav?.classList.toggle("is-scrolled", y > 20);
+    if ((y > 20) !== wasDown) nav?.classList.toggle("is-scrolled", wasDown = y > 20);
   }, { passive: true });
 
   const toggle = $(".nav__toggle");
@@ -153,11 +154,15 @@
     }), { rootMargin: "-30% 0px -60% 0px" });
     sections.forEach(s => s && tio.observe(s));
     const layout = $(".cs-layout");
+    let queued = false;
     addEventListener("scroll", () => {
-      if (!bar || !layout) return;
-      const r = layout.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
-      bar.style.width = (p * 100).toFixed(1) + "%";
+      if (!bar || !layout || queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const r = layout.getBoundingClientRect();
+        bar.style.transform = `scaleX(${Math.max(0, Math.min(1, -r.top / (r.height - innerHeight))).toFixed(4)})`;
+      });
     }, { passive: true });
   }
 

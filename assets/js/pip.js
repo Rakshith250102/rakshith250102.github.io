@@ -37,7 +37,11 @@
     </button>`;
   document.body.append(el);
   const btn = el.querySelector('.buddy__btn');
-  const W = () => el.offsetWidth, H = () => el.offsetHeight;
+  let bw = 0, bh = 0;
+  const measure = () => { bw = el.offsetWidth; bh = el.offsetHeight; };
+  const W = () => bw, H = () => bh;
+  measure(); addEventListener('resize', measure);
+  const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
 
   /* ---------- where Pip may stand ---------- */
   const PERCHES = '.obj--note,.obj--comp,.hero__foot,.prompt,.deck-switch,.deck:not([hidden]) .dcard,.tally,.steps,.stage,.panel .demo,.route,.route li,.edu__card,.kb,.contact__card,.foot__row,.tabs [role=tab]'
@@ -45,12 +49,20 @@
   const obstacles = () => {
     const out = [], vh = innerHeight, vw = root.clientWidth;
     const add = (r, n) => { r.n = n; if (r.width > 3 && r.height > 3 && r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw) out.push(r); };
-    document.querySelectorAll('.hdr,.nav__bar,main a,main button,main input,main img,.obj,.foot a,.footer a').forEach(n => add(n.getBoundingClientRect(), n));
-    document.querySelectorAll('main > *, .foot, .footer').forEach(sec => {
-      const s = sec.getBoundingClientRect(); if (s.bottom < 0 || s.top > vh) return;
-      const tw = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT), rg = document.createRange();
-      while (tw.nextNode()) { if (!tw.currentNode.data.trim()) continue; rg.selectNodeContents(tw.currentNode); for (const r of rg.getClientRects()) add(r); }
-    });
+    // walk only what is on screen: a branch that is out of view is skipped whole
+    const rg = document.createRange(), solid = 'a,button,input,img,.obj';
+    const walk = (n) => {
+      for (let c = n.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) { if (c.data.trim()) { rg.selectNodeContents(c); for (const r of rg.getClientRects()) add(r); } continue; }
+        if (c.nodeType !== 1 || c.tagName === 'svg') continue;
+        const r = c.getBoundingClientRect();
+        if (c.tagName !== 'BR' && r.height && (r.bottom < -60 || r.top > vh + 60)) continue;
+        if (c.matches(solid)) add(r, c);
+        walk(c);
+      }
+    };
+    document.querySelectorAll('.hdr,.nav__bar').forEach(n => add(n.getBoundingClientRect(), n));
+    document.querySelectorAll('main,.foot,.footer').forEach(walk);
     return out;
   };
   const clear = (x, y, obs, node) => {
@@ -61,7 +73,7 @@
   const shown = () => root.clientWidth < 1100 ? 22 : 40; // how much of Pip shows when it peeks in from the side
   const place = (p) => {
     if (p.off) return p.off;
-    if (p.peek) return { x: p.peek === 'left' ? shown() - W() : root.clientWidth - shown(), y: innerHeight * p.at };
+    if (p.peek) return { x: p.peek === 'left' ? shown() - W() : root.clientWidth - shown(), y: p.y ??= innerHeight * p.at };
     if (!p.node) return { x: p.f * (root.clientWidth - W()), y: innerHeight - H() - 2 };
     const r = p.node.getBoundingClientRect();
     const tilt = p.node.classList.contains("obj") ? Math.abs(Math.sin((parseFloat(p.node.style.getPropertyValue("--r")) || 0) * Math.PI / 180)) * r.width / 2 : 0; // sit on the slope, not above it
@@ -87,19 +99,30 @@
   const guided = new Set();
   const mouse = { x: 0, y: 0, t: -1e5, still: 0, seen: false };
   const flash = (c, ms) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); setTimeout(() => el.classList.remove(c), ms); };
-  const paint = () => { el.style.transform = `translate3d(${pos.x.toFixed(1)}px,${pos.y.toFixed(1)}px,0)`; };
+  /* Sitting on the page, Pip is part of the page: it is positioned in the document, so scrolling
+     carries it along natively. Only when peeking, flying off or being held is it fixed to the screen. */
+  let pinned = false, last = '', docAt = { x: 0, y: 0 };
+  const pin = (v) => { if (pinned === v) return; pinned = v; last = ''; el.classList.toggle('pinned', v); };
+  const paint = () => {
+    docAt = { x: pos.x + scrollX, y: pos.y + scrollY };
+    const p = pinned ? docAt : pos, s = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0)`;
+    if (s !== last) el.style.transform = last = s;
+  };
+  const sync = () => { if (pinned) pos = { x: docAt.x - scrollX, y: docAt.y - scrollY }; };
   const later = (a = 8000, b = 14000) => { nextWander = now() + a + Math.random() * (b - a); };
   const wake = () => { lastUser = now(); el.classList.remove('nap'); };
 
   const hopTo = (p, from) => {
     if (!p) return;
-    perch = p; lastHop = now(); later(); awayAt = 0; el.classList.remove('nap', 'point-l', 'point-r');
+    sync(); perch = p; lastHop = now(); later(); awayAt = 0; el.classList.remove('nap', 'point-l', 'point-r');
     el.classList.toggle('peek-l', p.peek === 'left'); el.classList.toggle('peek-r', p.peek === 'right');
-    if (calm()) { pos = place(p); paint(); el.classList.add('here'); return; }
+    if (calm()) { pin(!!p.node); pos = place(p); paint(); el.classList.add('here'); kick(); return; }
     if (from) pos = from;
+    pin(!!p.node);
     const to = place(p), d = Math.hypot(to.x - pos.x, to.y - pos.y);
-    hop = { t0: now(), from: { ...pos }, dur: p.peek || p.off ? 520 : clamp(420 + d * .75, 480, 1050), lift: p.peek ? 24 : clamp(d * .28, 46, 150) };
-    el.classList.add('here', 'air');
+    const ox = pinned ? scrollX : 0, oy = pinned ? scrollY : 0;
+    hop = { t0: now(), from: { x: pos.x + ox, y: pos.y + oy }, to: { x: to.x + ox, y: to.y + oy }, dur: p.peek || p.off ? 520 : clamp(420 + d * .75, 480, 1050), lift: p.peek ? 24 : clamp(d * .28, 46, 150) };
+    el.classList.add('here', 'air'); kick();
   };
   // tuck in at the side of the screen, half hidden, so Pip is around even when there is no room
   const peek = (side = pos.x > root.clientWidth / 2 ? 'right' : 'left') => {
@@ -169,20 +192,27 @@
     return false;
   };
 
-  /* ---------- the one loop ---------- */
+  /* ---------- the loop: every frame only while Pip is moving, a slow heartbeat otherwise ---------- */
+  let raf = 0, beat = 0, follow = 0, finger = false;
+  const kick = () => { if (!on) return; clearTimeout(beat); beat = 0; if (!raf) raf = requestAnimationFrame(tick); };
   const tick = () => {
-    if (!on) return;
-    requestAnimationFrame(tick);
+    raf = 0; if (!on) return;
+    step();
+    if (hop || held || follow > now()) raf = requestAnimationFrame(tick); else { clearTimeout(beat); beat = setTimeout(tick, touch ? 200 : 120); }
+  };
+  const step = () => {
     const t = now();
     if (held) { paint(); return; }
     if (hop && perch) {
-      const k = clamp((t - hop.t0) / hop.dur, 0, 1), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, to = place(perch);
-      pos = { x: hop.from.x + (to.x - hop.from.x) * e, y: hop.from.y + (to.y - hop.from.y) * e - Math.sin(Math.PI * k) * hop.lift };
+      const k = clamp((t - hop.t0) / hop.dur, 0, 1), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const x = hop.from.x + (hop.to.x - hop.from.x) * e, y = hop.from.y + (hop.to.y - hop.from.y) * e - Math.sin(Math.PI * k) * hop.lift;
+      pos = pinned ? { x: x - scrollX, y: y - scrollY } : { x, y };
+      paint();
       if (k === 1) {
         hop = null; arrivedAt = t; el.classList.remove('air');
         if (perch.off) { perch = null; el.classList.remove('here'); } else { flash('land', 420); if (hint) point(); }
       }
-      paint(); return;
+      return;
     }
     const quiet = t - lastScroll;
     if (!perch) {
@@ -191,7 +221,10 @@
       if (quiet > 300) arrive();
       return;
     }
+    // while the page is moving the browser carries Pip; just notice when it has left the screen
+    if (pinned && quiet < 250 && follow < t) { sync(); if (pos.y > 78 && pos.y < innerHeight - H()) { awayAt = 0; return; } }
     pos = place(perch); paint();
+    if (finger) return; // no thinking while a finger is on the screen
     if (perch.peek) {
       if (!busy() && !calm() && t - arrivedAt > 1500 && guide(t, quiet)) return;
       // had a look around; hop out as soon as there is somewhere to stand
@@ -200,10 +233,10 @@
     }
     if (inView(pos)) awayAt = 0; else awayAt ||= t;
     if (busy()) return;
-    if (awayAt) { if (t - awayAt > 120) peek(); return; }
+    if (awayAt) { if (t - awayAt > 100) peek(); return; }
     if (quiet < 500) return;
     // things move and open: if something now sits behind Pip, step aside
-    if (t - checked > 1400) { checked = t; if (!clear(pos.x, pos.y, obstacles(), perch.node)) { const l = spots(); if (l.length) hopTo(near(l, mid(pos))); else peek(); return; } }
+    if (t - checked > (touch ? 3200 : 1400)) { checked = t; if (!clear(pos.x, pos.y, obstacles(), perch.node)) { const l = spots(); if (l.length) hopTo(near(l, mid(pos))); else peek(); return; } }
     if (calm()) return;
     // made it to the end of the page: a little dance, once
     if (!guided.has('end') && t - arrivedAt > 700 && scrollY > 400 && scrollY + innerHeight > root.scrollHeight - 60) { guided.add('end'); flash('dance', 1500); return; }
@@ -230,7 +263,8 @@
     const fresh = !mouse.seen || dt > 120;
     Object.assign(mouse, { x: e.clientX, y: e.clientY, t, seen: e.pointerType === 'mouse', asked: false });
     if (!on || held) return;
-    const m = mid(pos), dx = mouse.x - m.x, dy = mouse.y - m.y, d = Math.hypot(dx, dy) || 1;
+    if (e.pointerType !== 'mouse' && finger) return; // a scrolling thumb is not a cursor
+    sync(); const m = mid(pos), dx = mouse.x - m.x, dy = mouse.y - m.y, d = Math.hypot(dx, dy) || 1;
     el.style.setProperty('--ex', (dx / d * 3.6).toFixed(1) + 'px'); el.style.setProperty('--ey', (dy / d * 3.6).toFixed(1) + 'px');
     el.style.setProperty('--lean', (d < 300 && !calm() ? dx / d * 7 * (1 - d / 300) : 0).toFixed(1) + 'deg');
     if (el.classList.contains('nap')) { if (d < 130) wake(); return; }
@@ -256,12 +290,14 @@
   let grab = null, dragged = false;
   btn.addEventListener('pointerdown', (e) => {
     if (e.button) return;
-    dragged = false; grab = { dx: e.clientX - pos.x, dy: e.clientY - pos.y, x: e.clientX, y: e.clientY };
+    sync(); dragged = false; grab = { dx: e.clientX - pos.x, dy: e.clientY - pos.y, x: e.clientX, y: e.clientY };
     btn.setPointerCapture(e.pointerId); wake();
   });
   btn.addEventListener('pointermove', (e) => {
     if (!grab) return;
-    if (!held && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) > 7) { held = true; dragged = true; hop = null; el.classList.remove('air', 'nap'); el.classList.add('held'); }
+    // on touch, a vertical swipe that starts on Pip scrolls the page; a sideways one picks Pip up
+    if (!held && e.pointerType !== 'mouse' && Math.abs(e.clientY - grab.y) >= Math.abs(e.clientX - grab.x)) return;
+    if (!held && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) > 7) { held = true; pin(false); kick(); dragged = true; hop = null; el.classList.remove('air', 'nap'); el.classList.add('held'); }
     if (!held) return;
     pos = { x: e.clientX - grab.dx, y: e.clientY - grab.dy };
     const vt = now(), vd = Math.max(8, vt - vel.t); vel = { x: (e.clientX - (vel.px ?? e.clientX)) / vd, y: (e.clientY - (vel.py ?? e.clientY)) / vd, px: e.clientX, py: e.clientY, t: vt };
@@ -294,23 +330,32 @@
   btn.addEventListener('focus', () => { if (on && perch && perch.peek) { const l = spots(); if (l.length) hopTo(near(l, mid(pos))); } });
 
   /* ---------- the page ---------- */
-  addEventListener('scroll', () => { lastScroll = now(); wake(); if (on && perch && !perch.node && !perch.peek && !perch.off && !held && !hop) peek(); }, { passive: true });
+  let resting = 0;
+  const rest = () => { resting = 0; if (now() - lastScroll < 180) { resting = setTimeout(rest, 180); return; } el.classList.remove('still'); };
+  addEventListener('touchstart', () => { finger = true; }, { passive: true });
+  const lift = (e) => { finger = e.touches.length > 0; };
+  addEventListener('touchend', lift, { passive: true }); addEventListener('touchcancel', lift, { passive: true });
+  // a card row being swiped, or a note being dragged, with Pip on top: stay with it
+  const ride = () => { follow = now() + 260; kick(); };
+  document.addEventListener('scroll', (e) => { if (e.target !== document && pinned && perch && perch.node && e.target.contains(perch.node)) ride(); }, { passive: true, capture: true });
+  document.addEventListener('pointermove', (e) => { if (e.buttons && pinned && perch && perch.node && perch.node.classList.contains('dragging')) ride(); }, { passive: true });
+  addEventListener('scroll', () => { lastScroll = now(); if (!resting) { wake(); el.classList.add('still'); resting = setTimeout(rest, 180); } if (on && perch && !perch.node && !perch.peek && !perch.off && !held && !hop) peek(); }, { passive: true });
   document.addEventListener('click', (e) => {
     if (!on || el.contains(e.target)) return;
     wake();
     for (const id in TRY) if (e.target.closest('#' + id)) guided.add(id); // they found it themselves
     if (e.target.closest('[data-copy]')) love(); else if (e.target.closest('.key') && !hop && !calm()) e.target.closest('.key--space') ? flash('spin', 800) : flash('bob', 300);
-    checked = Math.min(checked, now() - 900);
+    checked = Math.min(checked, now() - (touch ? 2700 : 900)); follow = now() + 700; kick(); // rows and tabs may be sliding
   });
   setInterval(() => { if (!on || calm() || document.hidden || /nap|happy|boo|spin|dizzy/.test(el.className)) return; flash('blink', 130); }, 3700);
 
   /* ---------- on / off, remembered ---------- */
   const sw = document.getElementById('pip-switch');
-  const start = () => { on = true; perch = null; hop = null; lastUser = now(); nextWander = 0; goneUntil = 0; requestAnimationFrame(tick); };
+  const start = () => { on = true; perch = null; hop = null; lastUser = now(); nextWander = 0; goneUntil = 0; measure(); kick(); };
   sw?.addEventListener('click', () => {
     const next = sw.getAttribute('aria-checked') !== 'true';
     save({ pip: next }); sw.setAttribute('aria-checked', String(next));
-    if (next) start(); else { on = false; el.classList.remove('here'); }
+    if (next) start(); else { on = false; clearTimeout(beat); el.classList.remove('here'); }
   });
   if (store().pip === false) sw?.setAttribute('aria-checked', 'false'); else setTimeout(start, 1800);
 })();
